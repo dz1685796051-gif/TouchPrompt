@@ -1,0 +1,41 @@
+round,representation,subset,n,actually_recorded,retained,ray_misses,retention,contact_set_id,direction_vs_C_deg,delta_vs_C_mm,local_change_vs_C_mm,untouched_shell_mm,untouched_shell_minus_C_mm,quality,A
+round-01,C,common,0,0,0,0,,set-0001,,0.0,0.0,68.75631044225587,0.0,nominal,unavailable: no commanded plan
+round-01,C,full,0,0,0,0,,set-0001,,0.0,0.0,68.75631044225587,0.0,nominal,unavailable: no commanded plan
+round-01,D_proxy,common,0,0,0,0,,set-0001,,0.0,0.0,68.75631044225587,0.0,heuristic; no independently calibrated covariance,unavailable: no commanded plan
+round-01,D_proxy,full,0,0,0,0,,set-0001,,0.0,0.0,68.75631044225587,0.0,heuristic; no independently calibrated covariance,unavailable: no commanded plan
+round-01,C,common,1,1,1,0,1,set-0344,0,0.0,0.0,68.581981856088,0.0,nominal,unavailable: no commanded plan
+round-01,C,full,1,1,1,0,1,set-0344,0,0.0,0.0,68.581981856088,0.0,nominal,unavailable: no commanded plan
+round-01,D_proxy,common,1,1,1,0,1,set-0344,0,132.69883394241333,8.376707322895527,181.44826556327286,112.86628370718485,heuristic; no independently calibrated covariance,unavailable: no commanded plan
+round-01,D_proxy,full,1,1,1,0,1,set-0344,0,132.69883394241333,8.376707322895527,181.44826556327286,112.86628370718485,heuristic; no independently calibrated covariance,unavailable: no commanded plan
+round-01,C,common,3,3,3,0,1,set-0345,0,0.0,0.0,64.80811930761057,0.0,nominal,unavailable: no commanded plan
+round-01,C,full,3,3,3,0,1,set-0345,0,0.0,0.0,64.80811930761057,0.0,nominal,unavailable: no commanded plan
+round-01,D_proxy,common,3,3,3,0,1,set-0345,0,138.19968700408936,7.289488334208727,182.40901809749897,117.6008987898884,heuristic; no independently calibrated covariance,unavailable: no commanded plan
+round-01,D_proxy,full,3,3,3,0,1,set-0345,0,138.19968700408936,7.289488334208727,182.40901809749897,117.6008987898884,heuristic; no independently calibrated covariance,unavailable: no commanded plan
+round-01,C,common,5,5,5,0,1,set-0346,0,0.0,0.0,46.72550976886453,0.0,nominal,unavailable: no commanded plan
+round-01,C,full,5,5,5,0,1,set-0346,0,0.0,0.0,46.72550976886453,0.0,nominal,unavailable: no commanded plan
+round-01,D_proxy,common,5,5,5,0,1,set-0346,0,159.48523581027985,7.171532604843378,178.72497233486877,131.99946256600424,heuristic; no independently calibrated covariance,unavailable: no commanded plan
+round-01,D_proxy,full,5,5,5,0,1,set-0346,0,159.48523581027985,7.171532604843378,178.72497233486877,131.99946256600424,heuristic; no independently calibrated covariance,unavailable: no commanded plan
+round-01,C,common,10,7,7,0,1,set-0347,0,0.0,0.0,52.340030954771336,0.0,nominal,unavailable: no commanded plan
+round-01,C,full,10,7,7,0,1,set-0347,0,0.0,0.0,52.340030954771336,0.0,nominal,unavailable: no commanded plan
+round-01,D_proxy,common,10,7,7,0,1,set-0347,0,151.632621884346,7.0787472650408745,179.14805161983088,126.80802066505954,heuristic; no independently calibrated covariance,unavailable: no commanded plan
+round-01,D_proxy,full,10,7,7,0,1,set-0347,0,151.632621884346,7.0787472650408745,179.14805161983088,126.80802066505954,heuristic; no independently calibrated covariance,unavailable: no commanded plan
+round-02,C,common,0,0,0,0,,set-0001,,0.0,0.0,68.72551299093612,0.0,nominal,unavailable: no commanded plan
+round-02,C,full,0,0,0,0,,set-0001,,0.0,0.0,68.72551299093612,0.0,nominal,unavailable: no commanded plan
+round-02,D_proxy,common,0,0,0,0,,set-0001,,0.0,0.0,68.72551299093612,0.0,heuristic; no independently calibrated covariance,unavailable: no commanded plan
+round-02,D_proxy,full,0,0,0,0,,set-0001,,0.0,0.0,68.72551299093612,0.0,heuristic; no independently calibrated covariance,unavailable: no commanded plan
+round-02,C,common,1,1,1,0,1,set-0348,0,0.0,0.0,117.8692468830254,0.0,nominal,unavailable: no commanded plan
+round-02,C,full,1,1,1,0,1,set-0348,0,0.0,0.0,117.8692468830254,0.0,nominal,unavailable: no commanded plan
+round-02,D_proxy,common,1,1,1,0,1,set-0348,0,88.80329132080078,11.072633787989616,188.97678951063205,71.10754262760665,heuristic; no independently calibrated covariance,unavailable: no commanded plan
+round-02,D_proxy,full,1,1,1,0,1,set-0348,0,88.80329132080078,11.072633787989616,188.97678951063205,71.10754262760665,heuristic; no independently calibrated covariance,unavailable: no commanded plan
+round-02,C,common,3,3,3,0,1,set-0349,0,0.0,0.0,65.99031742452911,0.0,nominal,unavailable: no commanded plan
+round-02,C,full,3,3,3,0,1,set-0349,0,0.0,0.0,65.99031742452911,0.0,nominal,unavailable: no commanded plan
+round-02,D_proxy,common,3,3,3,0,1,set-0349,0,136.71466708183289,7.810070179402828,182.46504666666618,116.47472924213707,heuristic; no independently calibrated covariance,unavailable: no commanded plan
+round-02,D_proxy,full,3,3,3,0,1,set-0349,0,136.71466708183289,7.810070179402828,182.46504666666618,116.47472924213707,heuristic; no independently calibrated covariance,unavailable: no commanded plan
+round-02,C,common,5,5,5,0,1,set-0350,0,0.0,0.0,52.31526485613101,0.0,nominal,unavailable: no commanded plan
+round-02,C,full,5,5,5,0,1,set-0350,0,0.0,0.0,52.31526485613101,0.0,nominal,unavailable: no commanded plan
+round-02,D_proxy,common,5,5,5,0,1,set-0350,0,152.3573398590088,6.680723745375872,180.04014244014286,127.72487758401185,heuristic; no independently calibrated covariance,unavailable: no commanded plan
+round-02,D_proxy,full,5,5,5,0,1,set-0350,0,152.3573398590088,6.680723745375872,180.04014244014286,127.72487758401185,heuristic; no independently calibrated covariance,unavailable: no commanded plan
+round-02,C,common,10,6,6,0,1,set-0351,0,0.0,0.0,59.631432585833494,0.0,nominal,unavailable: no commanded plan
+round-02,C,full,10,6,6,0,1,set-0351,0,0.0,0.0,59.631432585833494,0.0,nominal,unavailable: no commanded plan
+round-02,D_proxy,common,10,6,6,0,1,set-0351,0,144.06882226467133,7.046156097203493,181.69656900080952,122.06513641497602,heuristic; no independently calibrated covariance,unavailable: no commanded plan
+round-02,D_proxy,full,10,6,6,0,1,set-0351,0,144.06882226467133,7.046156097203493,181.69656900080952,122.06513641497602,heuristic; no independently calibrated covariance,unavailable: no commanded plan

@@ -4,6 +4,12 @@
 
 The adapter conditions a frozen SAM 3D Body estimate on an unordered set of sparse metric measurements. With no valid event it returns the original cached RGB estimate. No pretrained weights, dataset samples, real recordings, calibrated robot model, paper artwork or private experiment manifests are distributed. The example with random weights tests interfaces, **not** reconstruction accuracy.
 
+## V2 Tasks 3–5: geometry and hybrid architecture selection
+
+See the [Chinese report](diagnostics/task3_5/report_zh.md) and [paired results](diagnostics/task3_5/local_adapter_contribution.csv). On 14 development groups, changing only the rigid solver's starting mesh reduced mean untouched camera-frame surface error by 5.64 mm (paired 95% interval: 0.96 to 10.77 mm improvement). The corresponding intervals for translation-only and B4 refinement crossed zero. The shuffled-event controls did not establish a benefit from sample-specific contact geometry. No official test set or retraining was used.
+
+Run `python -B diagnostics/task3_5/scripts/check_tables.py` (NumPy only) to reproduce the headline paired intervals and check the released grids. The directory also includes the geometry fitting implementation, derived per-group scores, counterfactuals, runtime measurements and two exploratory mannequin rounds. Re-running inference, scoring against reference surfaces or timing the models requires external assets that are not redistributed. Case labels are local to each task release.
+
 ## V2: measured attention and variance sensitivity
 
 `diagnostics/task2/report_zh.md` contains the Chinese scientific report. The accompanying CSVs, full synthetic-case Jacobians and figure are derived outputs, not raw observations. At ten contacts, changing only variance from 1× to 40× worsened untouched Cam-P2S in all ten development groups (five synthetic identities and five 3DPW tracks with simulated touch). This does not establish sensor calibration or physical transfer.

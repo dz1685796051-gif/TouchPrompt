@@ -1,0 +1,28 @@
+{
+  "case": "synthetic-validation-01",
+  "condition": "outlier",
+  "n": 10,
+  "MAP_wrapper_mesh_maxdiff_m": 0.0,
+  "MAP_wrapper_joint_maxdiff_m": 0.0,
+  "iteration_history_identical": true,
+  "robust_checks": {
+    "rigid": {
+      "downweighted_initial": 6,
+      "objective_quadratic": 1188.5825697965286,
+      "objective_huber": 541.9555793273555,
+      "output_mean_abs_vector_shift_mm": 46.49345267246227
+    },
+    "b4": {
+      "downweighted_initial": 6,
+      "objective_quadratic": 1188.5825697965286,
+      "objective_huber": 541.9555793273555,
+      "output_mean_abs_vector_shift_mm": 79.10717629988723
+    },
+    "translation": {
+      "downweighted_initial": 6,
+      "objective_quadratic": 1188.5825697965286,
+      "objective_huber": 541.9555793273555,
+      "output_mean_abs_vector_shift_mm": 38.85559360801746
+    }
+  }
+}

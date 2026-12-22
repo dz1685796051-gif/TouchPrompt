@@ -1,0 +1,153 @@
+{
+  "budgets": [
+    0,
+    1,
+    3,
+    5,
+    10
+  ],
+  "seeds": [
+    22001,
+    22002,
+    22003,
+    22004,
+    22005
+  ],
+  "conditions": [
+    "clean",
+    "position",
+    "shared_t",
+    "shared_R",
+    "outlier"
+  ],
+  "perturbations": {
+    "clean": "no perturbation",
+    "position": "independent Gaussian 10 mm/axis",
+    "shared_t": "single common Gaussian 10 mm/axis",
+    "shared_R": "one shared random-axis 3 degree rotation about plan centroid; rotate directions",
+    "outlier": "two randomly permuted contacts, 150 mm displacement each, among full 10 before truncation"
+  },
+  "seed_design": "One realization per group-condition: SEEDS[(domain-local group index + condition index)%5]; groups, not seeds, are independent units. Prefixes of full ten perturbed before truncation; clean deterministic.",
+  "metrics": "Primary exact symmetric untouched camera-frame vertex-to-triangle mean, fixed masks. Centroid translation only secondary; PA aligned joints only. Surface-regressed pelvis position not raw camera-origin error. Median/P90 plus group error ranks.",
+  "test_access": false,
+  "training": false,
+  "protocol": "Task 3–5 development-only architecture screen; public aliases are scoped to this release.",
+  "groups": [
+    {
+      "group": "synthetic-train-01",
+      "split": "train",
+      "domain": "synthetic",
+      "pilot": false
+    },
+    {
+      "group": "synthetic-train-02",
+      "split": "train",
+      "domain": "synthetic",
+      "pilot": false
+    },
+    {
+      "group": "real-train-01",
+      "split": "train",
+      "domain": "real",
+      "pilot": false
+    },
+    {
+      "group": "real-train-02",
+      "split": "train",
+      "domain": "real",
+      "pilot": false
+    },
+    {
+      "group": "synthetic-validation-01",
+      "split": "validation",
+      "domain": "synthetic",
+      "pilot": true
+    },
+    {
+      "group": "synthetic-validation-02",
+      "split": "validation",
+      "domain": "synthetic",
+      "pilot": false
+    },
+    {
+      "group": "synthetic-validation-03",
+      "split": "validation",
+      "domain": "synthetic",
+      "pilot": true
+    },
+    {
+      "group": "synthetic-validation-04",
+      "split": "validation",
+      "domain": "synthetic",
+      "pilot": true
+    },
+    {
+      "group": "synthetic-validation-05",
+      "split": "validation",
+      "domain": "synthetic",
+      "pilot": true
+    },
+    {
+      "group": "synthetic-validation-06",
+      "split": "validation",
+      "domain": "synthetic",
+      "pilot": false
+    },
+    {
+      "group": "synthetic-validation-07",
+      "split": "validation",
+      "domain": "synthetic",
+      "pilot": true
+    },
+    {
+      "group": "real-validation-01",
+      "split": "validation",
+      "domain": "real",
+      "pilot": true
+    },
+    {
+      "group": "real-validation-02",
+      "split": "validation",
+      "domain": "real",
+      "pilot": false
+    },
+    {
+      "group": "real-validation-03",
+      "split": "validation",
+      "domain": "real",
+      "pilot": true
+    },
+    {
+      "group": "real-validation-04",
+      "split": "validation",
+      "domain": "real",
+      "pilot": true
+    },
+    {
+      "group": "real-validation-05",
+      "split": "validation",
+      "domain": "real",
+      "pilot": true
+    },
+    {
+      "group": "real-validation-06",
+      "split": "validation",
+      "domain": "real",
+      "pilot": false
+    },
+    {
+      "group": "real-validation-07",
+      "split": "validation",
+      "domain": "real",
+      "pilot": true
+    }
+  ],
+  "huber_delta": 6,
+  "bootstrap_replicates": 10000,
+  "bootstrap_seeds": {
+    "synthetic": 352212,
+    "real": 352213
+  },
+  "contact_set_id": "Opaque within-release equality labels; not contact coordinates or input hashes.",
+  "scope": "Derived score and runtime tables only. Same mannequin and shared RGB prior across the two historical recording rounds. No raw hardware residual series, images, weights, or case mapping."
+}
