@@ -1,0 +1,10 @@
+{
+  "learned": [
+    "K0",
+    "K1",
+    "K2",
+    "K3"
+  ],
+  "rationale": "K0/K1 are matched controls; both conditional heads retained to estimate marginal paired supervision across seeds. No tuning.",
+  "decision": "Prefer K3 only if its paired upper 95% bound versus K2 for correct PVE < 0, neither family worsens >10 mm, and candidate beats K1 with upper bound <0. Otherwise prefer K2 if it beats K1, then K0 or K1 by PVE."
+}

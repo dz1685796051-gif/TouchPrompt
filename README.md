@@ -4,6 +4,14 @@
 
 The adapter conditions a frozen SAM 3D Body estimate on an unordered set of sparse metric measurements. With no valid event it returns the original cached RGB estimate. No pretrained weights, dataset samples, real recordings, calibrated robot model, paper artwork or private experiment manifests are distributed. The example with random weights tests interfaces, **not** reconstruction accuracy.
 
+## V2.2: conditional kinematic chain recovery
+
+[Chinese conclusions](sprints/probe_v2_2/results/report_zh.md) · [Code](sprints/probe_v2_2/scripts) · [Derived tables and three-view mesh comparisons](sprints/probe_v2_2/results)
+
+On the upgraded A1/A2 development benchmark, K2 reached **190.19 mm** hidden root-relative PVE, versus **192.41 mm** for the matched RGB-only K1. Correct rather than paired-swapped probes improved K2 by only **0.19 mm** (identity-paired 95% interval 0.12–0.26). The larger absolute gain over a shared upstream bias is not evidence that probes uniquely recovered the hidden posture. The earlier compatibility benchmark is scored separately.
+
+For an authorized rerun, export `SPRINT_MANIFEST` (original development cache manifest), `SPRINT_MHR_MODEL`, `SPRINT_BASE_NPZ` and `SPRINT22_OUTPUT` (a fresh external directory). From `sprints/probe_v2_2/scripts`, run `generate22.py`, `train22.py pilot`, `eval22.py geom`, `eval22.py pilot`, `report22.py pilot`, `train22.py replicate`, `eval22.py replicate`, then `report22.py final` using the V2 CUDA environment. Only source and de-identified derived outputs are distributed.
+
 ## V2.1: decoder recovery and paired learning
 
 [Chinese conclusions](sprints/probe_v2_1/results/report_zh.md) · [Oracle and saturation findings](sprints/probe_v2_1/results/phase12_zh.md) · [All experiment code](sprints/probe_v2_1/scripts) · [Derived results](sprints/probe_v2_1/results)
