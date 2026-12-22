@@ -4,6 +4,16 @@
 
 The adapter conditions a frozen SAM 3D Body estimate on an unordered set of sparse metric measurements. With no valid event it returns the original cached RGB estimate. No pretrained weights, dataset samples, real recordings, calibrated robot model, paper artwork or private experiment manifests are distributed. The example with random weights tests interfaces, **not** reconstruction accuracy.
 
+## V2 implementation sprint: paired hidden knees and elbows
+
+[Chinese report](sprints/probe_v2/report_zh.md) · [Data and learnability gate](sprints/probe_v2/report_24h_zh.md) · [Paired group differences](sprints/probe_v2/paired_groups.csv) · [Model and training code](sprints/probe_v2/scripts)
+
+On 20 synthetic development validation identities, correct probes reduced hidden root-relative vertex error by 15.55 mm versus observations swapped within the same pose pair (95% paired interval: 10.69–20.58 mm). Full V2 averaged 409.44 mm absolute error. This is evidence for testing on new simulations and physical measurements, not for deployment. No official test or robot was used.
+
+Run `python -B sprints/probe_v2/scripts/check_tables.py` from the repository root to reproduce the gate and both primary paired comparisons with NumPy alone. Only derived scores are included; this does not regenerate the licensed geometry or rerun the original training.
+
+For training on **your own trusted caches**, set `SPRINT_MANIFEST` to an external JSON list of `{group, split, rgb, data}` records (unique integer group, `train` or `validation`, NPZ paths relative to the manifest). RGB caches need `q[1024], s, p, t0, v`; each data cache needs `pairs, seen` and `p{j}_obs`, `_angle`, `_hidden`, `_v`, `_j` per pair. Observations have shape `[2 states, policies, 12 sets, 10 commands, 10 fields]`; fields are origin XYZ, unit direction XYZ, maximum travel, actual travel (metres), hit and valid. Only the first two policies enter training; pairs 0–3 are knees, 4–7 elbows. Use a new `SPRINT_OUTPUT` outside the checkout. Run `python sprints/probe_v2/scripts/gate.py` first; only if its gate passes, set `SPRINT_MHR_MODEL` to your authorized external MHR TorchScript file and run `python sprints/probe_v2/scripts/local_fit.py` (CUDA). New results depend on your caches. We do not release the original caches, sample commands, checkpoint files or identity mapping.
+
 ## V2 Task 6: local geometry and contact use
 
 [Chinese report](diagnostics/task6/report_zh.md) · [Paired local-adapter vs. translation-only scores](diagnostics/task6/local_adapter_vs_g1.csv) · [Figure](diagnostics/task6/figures/task6_diagnostics.png)

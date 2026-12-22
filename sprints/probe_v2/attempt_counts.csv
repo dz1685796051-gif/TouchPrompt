@@ -1,0 +1,13 @@
+split,family,policy,identities,attempts,valid_hits,valid_misses,invalid
+train,elbow,distributed,100,96000,35197,58895,1908
+train,elbow,oracle_only,100,96000,87720,6330,1950
+train,elbow,random,100,96000,35292,58800,1908
+train,knee,distributed,100,96000,32345,61721,1934
+train,knee,oracle_only,100,96000,71739,22353,1908
+train,knee,random,100,96000,32319,61645,2036
+validation,elbow,distributed,20,19200,7096,11730,374
+validation,elbow,oracle_only,20,19200,17489,1311,400
+validation,elbow,random,20,19200,6822,12040,338
+validation,knee,distributed,20,19200,6620,12222,358
+validation,knee,oracle_only,20,19200,14289,4557,354
+validation,knee,random,20,19200,6265,12549,386

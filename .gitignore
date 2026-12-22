@@ -77,3 +77,26 @@
 !/diagnostics/task6/controlled_adapter_observability.csv
 !/diagnostics/task6/controlled_adapter_summary.csv
 !/diagnostics/task6/observability_summary.csv
+# Sprint: reviewed source, reports and derived statistics only.
+!/sprints/
+!/sprints/probe_v2/
+!/sprints/probe_v2/scripts/
+!/sprints/probe_v2/scripts/check_tables.py
+!/sprints/probe_v2/scripts/probe_net.py
+!/sprints/probe_v2/scripts/gate.py
+!/sprints/probe_v2/scripts/local_fit.py
+!/sprints/probe_v2/scripts/sprint_io.py
+!/sprints/probe_v2/report_zh.md
+!/sprints/probe_v2/report_24h_zh.md
+!/sprints/probe_v2/gate.json
+!/sprints/probe_v2/experiment_manifest.json
+!/sprints/probe_v2/paired_groups.csv
+!/sprints/probe_v2/dataset_statistics.csv
+!/sprints/probe_v2/attempt_counts.csv
+!/sprints/probe_v2/learnability_results.csv
+!/sprints/probe_v2/hidden_reconstruction.csv
+!/sprints/probe_v2/counterfactual_results.csv
+!/sprints/probe_v2/ablation.csv
+!/sprints/probe_v2/seed_replicates.csv
+!/sprints/probe_v2/oracle_command_diagnostic.csv
+!/sprints/probe_v2/runtime.csv

@@ -1,0 +1,5 @@
+split,family,identities,pairs,retained_pairs,states,unique_RGB,visible_depth_max_m,visible_geometry_max_m,rgb_mismatched_pixels,visible_face_differences
+train,elbow,100,400,400,800,100,0.0,0.0,0,0
+train,knee,100,400,400,800,100,0.0,0.0,0,0
+validation,elbow,20,80,80,160,20,0.0,0.0,0,0
+validation,knee,20,80,80,160,20,0.0,0.0,0,0
