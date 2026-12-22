@@ -1,0 +1,16 @@
+# Default deny: licensed inputs, outputs, arbitrary checkpoints and local caches stay out.
+*
+!/.gitignore
+!/README.md
+!/LICENSE
+!/CITATION.cff
+!/requirements.txt
+!/licenses/
+!/licenses/SAM-LICENSE
+!/touchprompt/
+!/touchprompt/*.py
+!/touchprompt/geom.cpp
+!/touchprompt/lora_targets.json
+!/scripts/
+!/scripts/*.py
+# No weights, datasets, images, outputs or caches are tracked.

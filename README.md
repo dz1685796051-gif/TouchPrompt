@@ -1,0 +1,56 @@
+# TouchPrompt
+
+**Sparse Unlabelled 3D Contact Guidance for Frozen Monocular Human Body Models Under Severe Occlusion** · Source-only research companion.
+
+The adapter conditions a frozen SAM 3D Body estimate on an unordered set of sparse metric measurements. With no valid event it returns the original cached RGB estimate. No pretrained weights, dataset samples, real recordings, calibrated robot model, paper artwork or private experiment manifests are distributed. The example with random weights tests interfaces, **not** reconstruction accuracy.
+
+## Start without models or data
+
+Linux, Python 3.10+, PyTorch, NumPy and a C++17 compiler are required. Install the PyTorch build appropriate for your system and the core requirements in `requirements.txt`. From the repository root:
+
+```sh
+python -B scripts/smoke_test.py
+python -B -m touchprompt.simulation --output ../synthetic_touch.npz
+```
+
+The first command checks the 515,843 local-adapter and 202,115 metric-head parameters, zero-prompt identity, valid-event forward, geometric gradients, same-pixel ray construction and two dataset averaging rules. The second generates a procedural proxy surface and simulated contacts. It is **not** a replacement for the paper's licensed human model or its 80-case benchmark.
+
+## Components
+
+| Task | Entry point |
+| --- | --- |
+| Event encoding, decoder replay, 12 rank-four LoRA projections and separate metric translation | `touchprompt/geometry.py`, `model.py`, `bridge.py` |
+| RGB inference with an authorized estimator | `scripts/bridge_example.py --help` |
+| Two-stage P2 training from precomputed development caches | `python -m touchprompt.train --help` |
+| Simulated first intersections, shared calibration noise, position noise and gross outliers | `touchprompt/simulation.py` |
+| 3DPW / PROX per-frame metrics, XYZ-only MAP and optional PROX depth ICP | `scripts/eval_3dpw.py`, `scripts/eval_prox.py` |
+| Offline manual-touch event construction and pose/translation decomposition | `touchprompt/hardware.py`, `touchprompt/xleo.py` |
+| Budget curves from the evaluator CSV | `scripts/plot_results.py --help` |
+
+The 15 inputs are normalized crop UV (2), visibility in the visual-prior depth buffer (1), measured minus planned XYZ (3), repeated axial residual (1), unit approach direction (3), confidence (1), axiswise variances in m² (3), and slot validity (1). Positions are in optical-camera metres. Visibility is not the padding mask. For an unplanned real press, the same-pixel plan is retrospective: it is the first prior-mesh hit on the camera ray through the nominal fingertip. A prior normal is a proxy, not measured hand motion. The hardware module neither drives a robot nor supplies a through-cover reference surface.
+
+## Training data interface
+
+Only trusted local files are supported. A manifest is a JSON list of records with `split` (`train` or `val`), `domain` (`synthetic` or `real`), `group` (identity or person track) and `path` relative to that manifest. Separate groups across splits. Supply only training/validation records, never the test set. Commands below write to new external paths.
+
+- **Stage 1**: `python -m touchprompt.train 1 --manifest "$STAGE1_MANIFEST" --sam-assets "$SAM_ASSETS" --out "$BASE" --device cuda`. Each case directory contains `features.pt` (tensor-only cache from `bridge.cache_rgb`, including `q,rawparams,features,condition,boundary,batch,output`), `sensor.npz` (`events,points,planned,direction,K,affine`) and `eval_only.npz` (`v,F,untouched`). Training uses matching mesh topology, true camera-frame reference vertices and perturbed contacts. References are used by the loss and are never passed to the adapter. The nominal synthetic historical setup used the full pre-occlusion silhouette crop and included the visible foreground mask.
+- **Stage 2**: `python -m touchprompt.train 2 --manifest "$STAGE2_MANIFEST" --base "$BASE" --out "$HEAD"`. Each case path is a local `.npz` with `p2_q[1024], p2_raw[519], p2_v[V,3], ev[N,15], y[N,3], F, gt, G, mask, gtmask`. Generate queries with `bridge.metric_inputs`. `p2_v` is the pose-only mesh in camera space, i.e. conditioned local vertices plus the **original** RGB translation, not the original unconditioned mesh. Obtain it with a new zero-initialized metric head on your frozen stage-one base. Rebuild these caches when the base, crop or events change. `mask` and `gtmask` are fixed on the initial and reference surfaces respectively, more than 50 mm from every clean hit. Sampling mixes the two domains 1:1. Validation averages within groups and then weights domains equally.
+- These are portable training loops, not the historical workstation's data compiler or sealed run archive. No split files or supervised caches are included. Newly trained weights are your own artifacts, not the digest-pinned published-experiment model. Restore a locally trained base with `TouchAdapter('P2-Hybrid').load_state_dict(...)`; to restore its metric head, construct `MetricAdapter(base)`, verify the saved base digest and load its head keys over the base's state dict. Do not replace a missing published checkpoint with random parameters and report accuracy.
+
+## Evaluation with external assets
+
+Obtain [SAM 3D Body](https://github.com/facebookresearch/sam-3d-body), [DINOv3](https://github.com/facebookresearch/dinov3) and [MHR](https://github.com/facebookresearch/MHR) under their respective terms. The upstream loader expects `model_config.yaml`, `model.ckpt`, `assets/mhr_model.pt` and a local `dinov3/` checkout under `--sam-assets`. Obtain [3DPW](https://virtualhumans.mpi-inf.mpg.de/3DPW/), [SMPL](https://smpl.is.tue.mpg.de/) and [PROX](https://prox.is.tue.mpg.de/) independently if needed. Install optional reader dependencies as listed in `requirements.txt`.
+
+If separately authorized to use the original adapter checkpoints, set `TOUCHPROMPT_WEIGHTS` to their **external** directory. Loading `P2-Hybrid-Metric` checks the base and metric files against pinned SHA-256 digests. P1 additionally needs its matching base supplied via `--p1-base`. This repository offers no download mechanism. Use these inputs only from trusted sources.
+
+```sh
+python -B scripts/eval_3dpw.py --sam-assets "$SAM_ASSETS" --root "$PW_ROOT" --smpl-dir "$SMPL_DIR" --mapping-dir "$MAPPING_DIR" --limit 1 --output ../pw.csv
+python -B scripts/eval_prox.py --sam-assets "$SAM_ASSETS" --root "$PROX_ROOT" --limit 1 --output ../prox.csv
+python -B scripts/plot_results.py ../prox.csv ../prox.pdf --dataset PROX
+```
+
+The evaluation defaults are discovery runs, **not** the publication cohorts. Pass your own ordered `--cases` manifest to fix the cohort and per-index seeds. Both benchmarks use real images but **simulated** contacts; true sensor observations are a separate experiment. Keep requested budgets and contact shortfalls. Use equal frame weights on 3DPW and equal sequence weights on PROX; multiple PROX sequences do not establish cross-subject generalization. Camera-frame untouched surface error is not aligned joint error. The full benchmark, robot acquisition, camera/robot calibration and exact qualitative paper figures are not reproduced by the asset-free smoke test.
+
+## License
+
+`LICENSE` covers contributors' original code only. Retain `licenses/SAM-LICENSE` where applicable. SAM materials and derivatives, body models, datasets and robot assets keep their owners' conditions; no open-source license here grants access to them. Cite the upstream methods and datasets when used. `CITATION.cff` is a software citation, not a publication claim.

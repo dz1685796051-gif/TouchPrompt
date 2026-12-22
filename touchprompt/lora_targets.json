@@ -1,0 +1,62 @@
+[
+  {
+    "path": "decoder.layers.3.cross_attn.q_proj",
+    "in_features": 1024,
+    "out_features": 512
+  },
+  {
+    "path": "decoder.layers.3.cross_attn.k_proj",
+    "in_features": 1280,
+    "out_features": 512
+  },
+  {
+    "path": "decoder.layers.3.cross_attn.v_proj",
+    "in_features": 1280,
+    "out_features": 512
+  },
+  {
+    "path": "decoder.layers.3.cross_attn.proj",
+    "in_features": 512,
+    "out_features": 1024
+  },
+  {
+    "path": "decoder.layers.4.cross_attn.q_proj",
+    "in_features": 1024,
+    "out_features": 512
+  },
+  {
+    "path": "decoder.layers.4.cross_attn.k_proj",
+    "in_features": 1280,
+    "out_features": 512
+  },
+  {
+    "path": "decoder.layers.4.cross_attn.v_proj",
+    "in_features": 1280,
+    "out_features": 512
+  },
+  {
+    "path": "decoder.layers.4.cross_attn.proj",
+    "in_features": 512,
+    "out_features": 1024
+  },
+  {
+    "path": "decoder.layers.5.cross_attn.q_proj",
+    "in_features": 1024,
+    "out_features": 512
+  },
+  {
+    "path": "decoder.layers.5.cross_attn.k_proj",
+    "in_features": 1280,
+    "out_features": 512
+  },
+  {
+    "path": "decoder.layers.5.cross_attn.v_proj",
+    "in_features": 1280,
+    "out_features": 512
+  },
+  {
+    "path": "decoder.layers.5.cross_attn.proj",
+    "in_features": 512,
+    "out_features": 1024
+  }
+]

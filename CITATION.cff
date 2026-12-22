@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "Please cite this software version and independently acknowledge SAM 3D Body and any external models or datasets used."
+title: "TouchPrompt: sparse contact adapters and metric camera evaluation suite"
+type: software
+version: 0.1.0
+authors:
+  - name: TouchPrompt contributors
+keywords:
+  - tactile sensing
+  - camera-space surface reconstruction
+  - human mesh recovery
+abstract: "Research adapters for conditioning a frozen RGB body estimator on unordered optical-frame contact measurements. The repository includes synthetic checks and external-data evaluation entry points."
