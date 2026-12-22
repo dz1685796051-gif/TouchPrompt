@@ -9,6 +9,7 @@ class Bank:
             if split(i)!=splitname:continue
             rgb=np.load(file(i,'rgb'));self.qidx[i]=len(qs);qs.append(rgb['q']);rgb.close()
             with np.load(file(i,'data')) as z:
+                if not len(z['pairs']): raise ValueError(f'{splitname}: group {i} has no retained pairs; inspect the leakage audit')
                 for p in z['pairs']:
                     tag=f'p{p}';x=z[tag+'_obs'][:,:2];ang=z[tag+'_angle'];
                     for s in (0,1):
@@ -17,7 +18,9 @@ class Bank:
                                 self.lookup[(i,int(p),s,pol,k)]=len(keys);keys.append((i,int(p),s,pol,k));obs.append(x[s,pol,k]);angs.append(ang[s])
         self.keys=np.array(keys,dtype=int);self.obs=torch.from_numpy(np.stack(obs));self.ang=torch.from_numpy(np.stack(angs));self.q=torch.from_numpy(np.stack(qs));self.fam=torch.tensor(self.keys[:,1]//4);self.idx=torch.tensor([self.qidx[i] for i in self.keys[:,0]]);self.y=torch.tensor(self.keys[:,2],dtype=torch.float32);self.sw=np.array([self.lookup[i,p,1-s,pol,k] for i,p,s,pol,k in keys]);rng=np.random.default_rng(88114);self.sh=[]
         for i,p,s,pol,k in keys:
-            candidates=sorted({g for g in self.qidx if g!=i and (g,p,0,pol,k) in self.lookup});j=candidates[(i+7)%len(candidates)];self.sh.append(self.lookup[j,p,int(rng.integers(2)),pol,k]);
+            candidates=sorted({g for g in self.qidx if g!=i and (g,p,0,pol,k) in self.lookup})
+            if not candidates: raise ValueError(f'{splitname}: pair {p} of group {i} has no other retained group for the shuffled control')
+            j=candidates[(i+7)%len(candidates)];self.sh.append(self.lookup[j,p,int(rng.integers(2)),pol,k]);
         self.sh=np.array(self.sh)
     def batch(self,ix,n,input_type='correct',device='cpu'):
         src=self.sw[ix] if input_type=='swapped' else self.sh[ix] if input_type=='shuffled' else ix;x=self.obs[src].clone();n=torch.as_tensor(n);x[...,9]*=torch.arange(10)[None,:]<n.reshape(-1,1)

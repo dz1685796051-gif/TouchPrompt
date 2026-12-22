@@ -100,3 +100,10 @@
 !/sprints/probe_v2/seed_replicates.csv
 !/sprints/probe_v2/oracle_command_diagnostic.csv
 !/sprints/probe_v2/runtime.csv
+!/sprints/probe_v2/scripts/build_pairs.py
+!/sprints/probe_v2/scripts/cache_visual.py
+!/sprints/probe_v2/scripts/reconstruct.py
+!/sprints/probe_v2/scripts/mesh_metrics.py
+!/sprints/probe_v2/scripts/check_mesh.py
+!/sprints/probe_v2/scripts/compare_replay.py
+!/sprints/probe_v2/mesh_replay_verification.json
