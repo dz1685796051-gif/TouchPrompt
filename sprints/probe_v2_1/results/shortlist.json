@@ -1,0 +1,40 @@
+{
+  "pilot_correct_and_correct_minus_swapped_mm": {
+    "M0": [
+      357.6777656674385,
+      -2.677252548933029
+    ],
+    "NewRec": [
+      350.2491770764192,
+      -22.8175864537557
+    ],
+    "M1": [
+      314.1614023675521,
+      -29.840727313856284
+    ],
+    "M2": [
+      311.27884578978023,
+      -33.776019700119896
+    ],
+    "M3": [
+      327.8473864893119,
+      0.0
+    ],
+    "Hits": [
+      317.28109732518595,
+      -32.04100391368071
+    ],
+    "Count": [
+      312.33793516655766,
+      -31.218126946190992
+    ]
+  },
+  "replicate": [
+    "M1",
+    "M2",
+    "M3",
+    "Hits",
+    "Count"
+  ],
+  "reason": "M1/M2 isolate pair loss, M3 controls for RGB prior, Hits/Count required for fair miss test. NewRec is a one-seed diagnostic; historical M0 already has all three checkpoints."
+}

@@ -1,0 +1,16 @@
+from core import *
+
+def milestone():
+    gate=json.loads((RES/'correctness_gate.json').read_text());g=loadcsv(RES/'gradient_saturation.csv');o=loadcsv(RES/'decoder_oracle.csv');dec=loadcsv(RES/'error_decomposition.csv');a=lambda rows,col:np.array([float(r[col]) for r in rows]);lines=['# V2.1 阶段 1–2：解码上限与梯度','',f"20 个开发验证身份。完整 GT 顶点/关节逐坐标最大绝对差 {1000*gate['gt_max_vertex_m']:.5f}/{1000*gate['gt_max_joint_m']:.5f} mm；RGB 回放最大差 {1000*gate['rgb_max_vertex_m']:.5f} mm。基线提交 3a8c15d8c7f5。",'','|姿态|条件|根相对 PVE|根旋转对齐|父相对|父坐标系|根相对端点|角 MAE (°)|相机顶点误差|','|---|---|---:|---:|---:|---:|---:|---:|---:|'];
+    for f in FAM:
+        for nm in ('O0','O1','O2','O3','O4','O5'):
+            rs=[r for r in o if r['family']==f and r['oracle']==nm];lines.append('|'+f+'|'+nm+'| '+' | '.join(f'{a(rs,k).mean():.2f}' for k in ('hidden_root_mm','root_rotation_aligned_mm','parent_relative_mm','parent_frame_mm','endpoint_root_mm','angle_MAE_deg','camera_hidden_mm'))+'|')
+    lines+=['','距离单位 mm。O1 为 10 次、两策略第一套命令、三个旧种子的正确观测均值；其他条件不依赖探测。O2 把 GT 弯曲角写入 RGB 姿态。O3 从 GT 和 RGB 两个起点各作 70 步有界 Adam，择优保留；是数值找到的结果，不是已证明的全局最优。O4 仅替换内禀双侧大腿/膝或脊柱/锁骨/上臂/肘通道，保留 RGB 根、形状、尺度和相机；O5 回到生成器完整姿态、形状、尺度、刚体变换。O4 不复制外部旋转到局部欧拉槽。','', '根关节为原生 1。父坐标使用同侧髋或肩；用配对两状态到参考髋–脚或肩–腕线段的平均距离固定隐藏点归属。分别减去预测/参考根或父原点；只有诊断列再利用各自 FK 朝向转到局部坐标。训练和推理不输入 GT 对齐。','',f"右/左角槽：膝 53/62、肘 36/46；原生端点 20/4、42/78。所有状态双侧单槽 +0.05 rad 扰动，同侧端点至少移动 {1000*gate['minimum_ipsilateral_motion_m']:.2f} mm，对侧最多 {1000*gate['maximum_contralateral_motion_m']:.5f} mm。生成器统一外旋 {a(dec,'gen_rotation_deg').mean():.2f}°，初始根相对 GT 的旋转误差 {a(dec,'initial_root_error_deg').mean():.2f}°，shape 系数 RMS {a(dec,'shape_coefficient_RMS').mean():.3f}，尺度槽 RMS {a(dec,'scale_parameter_RMS').mean():.3f}。"]
+    for f in FAM:
+        rs=[r for r in dec if r['family']==f]; lines.append(f"{f} 上游右/左绝对朝向误差 {a(rs,'right_parent_error_deg').mean():.2f}° / {a(rs,'left_parent_error_deg').mean():.2f}°。")
+    lines+=['','|家族|种子|tanh 饱和 %|硬截断 %|平均绝对交换角差 °|交换网格位移 mm|截断后角梯度|logit 梯度|','|---|---:|---:|---:|---:|---:|---:|---:|'];summ=[]
+    for f in FAM:
+        for s in SEEDS:
+            rs=[r for r in g if r['family']==f and int(r['seed'])==s];z=dict(family=f,seed=s,tanh_pct=100*a(rs,'tanh_saturated').mean(),clamp_pct=100*a(rs,'clamped').mean(),abs_swapped_deg=np.rad2deg(abs(a(rs,'correct_minus_swapped_rad'))).mean(),motion_mm=a(rs,'mesh_motion_mm').mean(),grad_post=a(rs,'abs_grad_post_m_per_rad').mean(),grad_logit=a(rs,'abs_grad_logit').mean(),right_angle_sd_deg=np.rad2deg(a([r for r in rs if r['side']=='right'],'post_rad')).std(),left_angle_sd_deg=np.rad2deg(a([r for r in rs if r['side']=='left'],'post_rad')).std());summ.append(z);lines.append('|'+f+'|'+str(s)+'|'+'|'.join(f'{z[k]:.5g}' for k in ('tanh_pct','clamp_pct','abs_swapped_deg','motion_mm','grad_post','grad_logit'))+'|')
+    lines+=['','梯度来自每状态全部隐藏顶点的根相对 PVE（米）；按每个侧角记录绝对导数，不对不同样本先求和再取模。饱和定义 |tanh|>0.95；硬截断范围 [-0.05,2.75] rad。见逐侧明细及两侧预测角跨状态标准差；交换差接近零不等于所有身份角度相同。','', '决策：若任一姿态 O3 仍 >100 mm 且 >O1 的一半，则优先修正上游。本轮判定：'+('触发。各家族只学习六个共享上游角偏置，而非增加神经网络容量。' if gate['upstream'] else '未触发，保留双角。')];put(RES/'gradient_summary.csv',summ);(RES/'phase12_zh.md').write_text('\n'.join(lines)+'\n');print('\n'.join(lines[4:19]),flush=True);print(summ,flush=True)
+if __name__=='__main__':milestone()

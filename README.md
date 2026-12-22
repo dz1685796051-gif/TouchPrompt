@@ -4,6 +4,14 @@
 
 The adapter conditions a frozen SAM 3D Body estimate on an unordered set of sparse metric measurements. With no valid event it returns the original cached RGB estimate. No pretrained weights, dataset samples, real recordings, calibrated robot model, paper artwork or private experiment manifests are distributed. The example with random weights tests interfaces, **not** reconstruction accuracy.
 
+## V2.1: decoder recovery and paired learning
+
+[Chinese conclusions](sprints/probe_v2_1/results/report_zh.md) · [Oracle and saturation findings](sprints/probe_v2_1/results/phase12_zh.md) · [All experiment code](sprints/probe_v2_1/scripts) · [Derived results](sprints/probe_v2_1/results)
+
+On the same 20 development identities, with three command sets per policy, the upstream-corrected angle-supervised model (M1) reached **311.53 mm** hidden root-relative PVE, versus **411.73 mm** for the original V2. Adding paired geometry supervision (M2) increased the correct-versus-swapped gap by **3.06 mm**, but did not improve correct-input PVE (M2 − M1: **+0.66 mm**, paired 95% interval −0.11 to +1.41). M1 is the recommended minimal development model; no physical or reserved-identity evaluation is implied.
+
+For a private rerun on authorized inputs, export `SPRINT_MANIFEST` (the V2 generated cache manifest), `SPRINT_BASE_NPZ` (generator base with `pose,rot,cam`), `SPRINT_MHR_MODEL`, `SPRINT_V2_WEIGHTS` (original full V2 checkpoints), and `SPRINT21_OUTPUT` (new external directory). Use the original 100/20 development-only protocol and matching integer group keys for a historical comparison. Run the scripts in this order: `oracles.py`, `milestone.py`, `paired.py pilot`, `eval21.py pilot`, `summarize.py pilot`, `paired.py replicate`, `eval21.py replicate`, `summarize.py final`, `paired.py fixed`, `eval21.py fixed`, `closeout.py`. Use the existing V2 environment with CUDA, SciPy and Matplotlib. `SPRINT_V2_VERIFICATION` is optional for checking separately held old artifacts. The three public oracle/decomposition/gradient tables are grouped summaries, not private per-state inputs. No weights, body meshes or caches are included.
+
 ## V2 implementation sprint: paired hidden knees and elbows
 
 [Chinese report](sprints/probe_v2/report_zh.md) · [Data and learnability gate](sprints/probe_v2/report_24h_zh.md) · [Paired group differences](sprints/probe_v2/paired_groups.csv) · [Model and training code](sprints/probe_v2/scripts)

@@ -1,0 +1,29 @@
+{
+  "base_commit": "3a8c15d8c7f5",
+  "official_or_reserved_opened": false,
+  "old_weights_verified": 10,
+  "old_tables_verified": 6,
+  "new_training_checkpoints": 18,
+  "development_prediction_rows": 806400,
+  "status": "development simulation only; human verification pending",
+  "scope": "Existing V2.1 run metadata, no new experiment at publication. Digests below refer to the public snapshot.",
+  "public_outputs": {
+    "angle_accuracy.csv": "5b62c7865da30e6f35d314cb718d6b38bd5dc54bf68f82259bc50413b7f8af7a",
+    "correctness_gate.json": "8c119310ea48e84a981afcb63358848e340490c7dc84079d7dcada886fedb3e0",
+    "decoder_oracle.csv": "30279feb4fbd31947d9f3124820044c2e3f00998a2e3f349bea5b8d8b56b87d3",
+    "error_decomposition.csv": "ae8733874da5b9cc1d90263b30f9cdbb16d711f428ead398a15d7cdad70d2212",
+    "fair_hit_miss_results.csv": "62b163b9ce939ec21df2d4c868fcfc71947f26ea1df3497f32ac0d4d9a7455e9",
+    "family_primary.csv": "eda2c5299b284de3c4e4958dbceb23b61d2415e834e77d43bef6a4a4008c9a06",
+    "fixed_decoder_pilot.csv": "bef77f3897b923be0869fd2388e269be9b204516e795797b17599d28aac26541",
+    "gradient_saturation.csv": "e347dbeabdb7eb587270bc7ea459efa99b2cbd6f1e88e19245b3086671f71bb8",
+    "gradient_summary.csv": "6b3e70c12c7d1f952e262dd7a6d786c7ce2de127bb96af4efecf2281138c674f",
+    "matched_method_differences.csv": "58cdda66d78ad815d3accfdf3c0783cd2ff219882e6779dc794b327e6007be21",
+    "paired_learning_results.csv": "ab8b2bd3eca3474690bf89928b3ab6cd67fba0887fa93717bf95102f88e2e3ad",
+    "per_seed_results.csv": "da48c797dd18cff358ccc87fdebaf22d1677f8d7e33ed0b38f8dd63a8fbf82b4",
+    "phase12_zh.md": "3c904320fe691221a50873b4f115d12c442d8920ca56b7ea7cfc0744bff9a84b",
+    "primary_contrasts.csv": "4c3dc7fb9d8f9a868a66ba9f7ce57d2c4c572c90a7faa10877b7a8522b0becfc",
+    "qualitative_mesh_comparison.png": "7cc347822db62b27a4e55a9522088cdd51126d9500c6688238408cac2565d1dc",
+    "report_zh.md": "8542958cf29953ef8fa5cae31028842351d13e2978b4c6a23ca35adc07da9ae4",
+    "shortlist.json": "759f6c52a47d3e55cf48b00cc1e088a263d8667a21b73a3d7bbfc76658c4784c"
+  }
+}
