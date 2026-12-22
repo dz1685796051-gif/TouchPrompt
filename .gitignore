@@ -13,4 +13,19 @@
 !/touchprompt/lora_targets.json
 !/scripts/
 !/scripts/*.py
-# No weights, datasets, images, outputs or caches are tracked.
+# Task 2: only reviewed derived diagnostics, not arbitrary inputs or model archives.
+!/diagnostics/
+!/diagnostics/task2/
+!/diagnostics/task2/scripts/
+!/diagnostics/task2/scripts/attention_quality.py
+!/diagnostics/task2/scripts/protocol.py
+!/diagnostics/task2/scripts/variance_intervention.py
+!/diagnostics/task2/scripts/summarize_task2.py
+!/diagnostics/task2/attention_degeneracy.csv
+!/diagnostics/task2/attention_jacobians.npz
+!/diagnostics/task2/uncertainty_distribution.csv
+!/diagnostics/task2/variance_sensitivity.csv
+!/diagnostics/task2/variance_sensitivity_summary.csv
+!/diagnostics/task2/figures/
+!/diagnostics/task2/figures/variance_sensitivity.png
+!/diagnostics/task2/report_zh.md

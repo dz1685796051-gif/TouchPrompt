@@ -1,8 +1,16 @@
 # TouchPrompt
 
-**Sparse Unlabelled 3D Contact Guidance for Frozen Monocular Human Body Models Under Severe Occlusion** · Source-only research companion.
+**Sparse Unlabelled 3D Contact Guidance for Frozen Monocular Human Body Models Under Severe Occlusion** · Research code and derived development diagnostics.
 
 The adapter conditions a frozen SAM 3D Body estimate on an unordered set of sparse metric measurements. With no valid event it returns the original cached RGB estimate. No pretrained weights, dataset samples, real recordings, calibrated robot model, paper artwork or private experiment manifests are distributed. The example with random weights tests interfaces, **not** reconstruction accuracy.
+
+## V2: measured attention and variance sensitivity
+
+`diagnostics/task2/report_zh.md` contains the Chinese scientific report. The accompanying CSVs, full synthetic-case Jacobians and figure are derived outputs, not raw observations. At ten contacts, changing only variance from 1× to 40× worsened untouched Cam-P2S in all ten development groups (five synthetic identities and five 3DPW tracks with simulated touch). This does not establish sensor calibration or physical transfer.
+
+From the repository root, `TASK2_OUT=../task2-check python -B diagnostics/task2/scripts/summarize_task2.py` validates the published tables and recomputes the summary and plot using NumPy and Matplotlib. No model or dataset is needed for this step.
+
+For the model experiments, install the external dependencies below, set `TOUCHPROMPT_WEIGHTS`, `SAM_ASSETS`, `TASK2_OUT` (outside this repo), and `TASK2_MANIFEST` (trusted external JSON). Run `diagnostics/task2/scripts/attention_quality.py` or `diagnostics/task2/scripts/variance_intervention.py` with Python; variance replay uses CUDA. The manifest's `cases` array lists development views with `split` (`train`/`validation`), `domain` (`synthetic`/`real`), `key`, `group`, `view`, `path` (cache NPZ), `actual_n` and `sha256`. Mark the ten full-frame validation views with `selected: true` and supply `image`; put the synthetic Jacobian case first among selected views. Paths resolve relative to the manifest. Replay additionally needs `v0,cam_t0,K,p2_v,p2_q,p2_raw,ev,F,G,gt,mask,gtmask` in each selected cache. Quality reconstruction additionally takes `stage1_root` (historical `protocol.json`, training `data/Mxxx/<scene>/sensor.npz`, `results/training_curves.csv` and selected epoch in `results/test_lock.json`) and `mannequin_events` (local event mapping under `events`, with `round`, `confidence` and `variance_m2`). The original inputs and private manifests are not distributed.
 
 ## Start without models or data
 
