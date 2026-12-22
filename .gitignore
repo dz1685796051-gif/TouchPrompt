@@ -55,3 +55,25 @@
 !/diagnostics/task3_5/rigid_counterfactual_summary.csv
 !/diagnostics/task3_5/runtime.csv
 !/diagnostics/task3_5/runtime_summary.csv
+# Task 6: derived score tables only, no command coordinates, recordings or caches.
+!/diagnostics/task6/
+!/diagnostics/task6/scripts/
+!/diagnostics/task6/scripts/check_tables.py
+!/diagnostics/task6/figures/
+!/diagnostics/task6/figures/task6_diagnostics.png
+!/diagnostics/task6/report_zh.md
+!/diagnostics/task6/experiment_manifest.json
+!/diagnostics/task6/global_local_decomposition.csv
+!/diagnostics/task6/oracle_alignment.csv
+!/diagnostics/task6/local_adapter_vs_g1.csv
+!/diagnostics/task6/modality_utilization.csv
+!/diagnostics/task6/hidden_pose_ambiguity.csv
+!/diagnostics/task6/hidden_pose_rejected_thigh_panel.csv
+!/diagnostics/task6/contact_observability.csv
+!/diagnostics/task6/outlier_protocol_audit.csv
+!/diagnostics/task6/outlier_summary.csv
+!/diagnostics/task6/paired_group_statistics.csv
+!/diagnostics/task6/development_learnability_probe.csv
+!/diagnostics/task6/controlled_adapter_observability.csv
+!/diagnostics/task6/controlled_adapter_summary.csv
+!/diagnostics/task6/observability_summary.csv

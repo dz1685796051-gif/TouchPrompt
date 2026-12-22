@@ -1,0 +1,41 @@
+{
+  "scope": "all prepared development full frames, not the entire uncached video pool",
+  "excluded": "105 alternate validation crops, 724 training views from evaluation; no test. Only available three full frames per eligible real track, two synthetic conditions per identity.",
+  "budgets": [
+    0,
+    1,
+    3,
+    5,
+    10
+  ],
+  "condition": "cached nominal normal-ray XYZ y, nominal metadata; same ordered prefixes for all arms",
+  "seeds": [
+    22001,
+    22002,
+    22003,
+    22004,
+    22005
+  ],
+  "huber_delta": 6,
+  "oracle": "Exact unweighted L2 corresponding vertices: native synthetic or verified barycentric MHR-to-SMPL correspondence for 3DPW. Mean shift and proper Kabsch solve globally for this objective, not Cam-P2S; no scale. Reference for scoring only.",
+  "regions": "Primary fixed 5 cm all-ten untreated masks. Synthetic external-hidden front surface and observed vertices from render IDs/body colors, topology fixed. Missing real target-person occluder GT -> blank. Neighborhood complement of cached unchanged masks.",
+  "counterfactual": "C0 RGB,C1 target events,C2 cyclic different-group donor,C3 columns 3:7 zero,C4 repeat first,C5 donor 3:7 only,C6 donor 0:3 only (UV and visibility); directions and quality unchanged in C5/C6. N is fixed empirical ten-slot train table nearest standardized population mean, per domain; valid positive slots execute same adapter; no test-dependent events; unbiased by validation labels. No additional neural training.",
+  "outlier": "All 105 cases, seeds 22001..22005 independently keyed by sample. Prefix of ten with two 150 mm displacement outliers versus fixed k=max(1,round(.2*n)) of each nonzero n, 0 at n=0. Same random priorities/displacements; matched native y. Evaluate G1 and G2, record actual vs claimed contamination. Not a full A0-A8 perturbation grid.",
+  "statistics": "Case/budget paired, within group average first. Equal domain means, 10000 stratified group bootstrap; sensitivity also real sequence clusters. Zeros tested separately, positive budgets pooled equally. No architecture retuning.",
+  "training_probe": "Fixed small ridge diagnostic on translation-centered native or converted corresponding mesh anchors: same RGB features + global innovation vs spatially resolved local contact features, train development only; not a new full model.",
+  "independent_test_access": false,
+  "large_scale_training": false,
+  "groups": {
+    "synthetic": 30,
+    "real": 15
+  },
+  "validation_cases": 105,
+  "real_sequences": 11,
+  "bootstrap_seeds": [
+    66071,
+    66072
+  ],
+  "bootstrap_replicates": 10000,
+  "release_scope": "Derived tables only. Release-local IDs preserve matching; no images, meshes, probes, input hashes, pretrained weights, or mappings to source identities. Eight generated pairs are a separate two-known-state challenge, not physical observations.",
+  "regions_note": "3DPW native corresponding PVE and image visibility masks unavailable; mapped root-relative PVE is labeled separately."
+}

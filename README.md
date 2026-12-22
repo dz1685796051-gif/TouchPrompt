@@ -4,6 +4,14 @@
 
 The adapter conditions a frozen SAM 3D Body estimate on an unordered set of sparse metric measurements. With no valid event it returns the original cached RGB estimate. No pretrained weights, dataset samples, real recordings, calibrated robot model, paper artwork or private experiment manifests are distributed. The example with random weights tests interfaces, **not** reconstruction accuracy.
 
+## V2 Task 6: local geometry and contact use
+
+[Chinese report](diagnostics/task6/report_zh.md) · [Paired local-adapter vs. translation-only scores](diagnostics/task6/local_adapter_vs_g1.csv) · [Figure](diagnostics/task6/figures/task6_diagnostics.png)
+
+Across all 105 prepared validation views (30 synthetic identities and 15 real-image tracks with simulated touch), starting the same translation solver from the adapted mesh reduced mean untouched camera-frame surface error by 2.31 mm (95% paired interval for A5−A1: −4.26 to −0.58 mm). The improvement was concentrated in the synthetic domain. Shuffling contacts changed the prediction without establishing a consistent loss of local accuracy. The separate hidden-knee challenge tests simulated observations, not physical transfer. No official test data or large-scale retraining were used.
+
+From the repository root, `python -B diagnostics/task6/scripts/check_tables.py` recomputes key comparisons using NumPy and the released tables alone. These tables do not reproduce model inference or licensed geometry generation.
+
 ## V2 Tasks 3–5: geometry and hybrid architecture selection
 
 See the [Chinese report](diagnostics/task3_5/report_zh.md) and [paired results](diagnostics/task3_5/local_adapter_contribution.csv). On 14 development groups, changing only the rigid solver's starting mesh reduced mean untouched camera-frame surface error by 5.64 mm (paired 95% interval: 0.96 to 10.77 mm improvement). The corresponding intervals for translation-only and B4 refinement crossed zero. The shuffled-event controls did not establish a benefit from sample-specific contact geometry. No official test set or retraining was used.
