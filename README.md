@@ -4,6 +4,14 @@
 
 The adapter conditions a frozen SAM 3D Body estimate on an unordered set of sparse metric measurements. With no valid event it returns the original cached RGB estimate. No pretrained weights, dataset samples, real recordings, calibrated robot model, paper artwork or private experiment manifests are distributed. The example with random weights tests interfaces, **not** reconstruction accuracy.
 
+## V2.3: sample-specific probe information
+
+[Chinese report](sprints/probe_v2_3/results/report_zh.md) · [Experiment code](sprints/probe_v2_3/scripts) · [Matched long-training results](sprints/probe_v2_3/results/long_matched_results.csv) · [Mesh comparisons](sprints/probe_v2_3/results/qualitative_comparison.png)
+
+**Development decision: GO for knees only; NO-GO for elbows.** At ten attempted probes, correct rather than paired-swapped observations reduced hidden knee PVE by **32.76 mm** (identity-paired 95% interval 27.74–37.91) with 6000-step K2. Correct knee PVE was **173.93 mm**, 31.91 mm lower than an equally trained RGB-only K1. The elbow swap advantage was **4.06 mm**, below the 10 mm target. The separate frozen-prior residual series did not meet the targets for either family. No official test or physical validation is claimed.
+
+For authorized local use, retain the V2.1/V2.2 environment and inputs described below (including `SPRINT21_OUTPUT`, `SPRINT22_OUTPUT`, and their historical checkpoints). Set `SPRINT23_OUTPUT` to a fresh external directory separate from both. From `sprints/probe_v2_3/scripts`, the diagnostic stages are `prepare23.py`, `probe23.py`, `convergence.py`, `score23.py cross`, `score23.py conv`, `score23.py controls` and `analysis23.py phase1`. For the residual series run `residual23.py pilot`, `score23.py pilot`, `analysis23.py select`, `residual23.py replicate`, `score23.py replicate` and `analysis23.py final`. `long23.py` and `finish23.py` produce the selected long-training comparison and final decision. The repository distributes derived results, not private inputs, weights or caches.
+
 ## V2.2: conditional kinematic chain recovery
 
 [Chinese conclusions](sprints/probe_v2_2/results/report_zh.md) · [Code](sprints/probe_v2_2/scripts) · [Derived tables and three-view mesh comparisons](sprints/probe_v2_2/results)

@@ -1,0 +1,7 @@
+{
+  "train": [
+    "R3",
+    "R4"
+  ],
+  "definition": "pilot at ten attempts, at least one family: positive correct gain over R0, >=5mm swapped advantage and positive identity-bootstrap lower bound. Include matched R4 for shortlisted methods. Final targets stricter."
+}

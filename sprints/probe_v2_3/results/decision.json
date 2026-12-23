@@ -1,0 +1,32 @@
+{
+  "go": {
+    "knee": [],
+    "elbow": []
+  },
+  "rules": [
+    {
+      "family": "knee",
+      "method": "R3",
+      "go": false,
+      "nondecreasing_with_0_5mm_tolerance": true,
+      "pct_gain": 3.525249780740732,
+      "swapped_adv_mm": 8.069413757324218,
+      "gain_lo95": 1.5450604820251466,
+      "adv_lo95": 5.995091648101807,
+      "visible_minus_K1_mm": 3.3431570045650005e-06
+    },
+    {
+      "family": "elbow",
+      "method": "R3",
+      "go": false,
+      "nondecreasing_with_0_5mm_tolerance": true,
+      "pct_gain": 1.7752922388440804,
+      "swapped_adv_mm": 0.19537277221679689,
+      "gain_lo95": 1.964129467010498,
+      "adv_lo95": 0.08134433746337891,
+      "visible_minus_K1_mm": 3.0994415283203125e-06
+    }
+  ],
+  "private_only": true,
+  "official_or_reserved_used": false
+}

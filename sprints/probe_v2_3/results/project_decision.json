@@ -1,0 +1,12 @@
+{
+  "project": "GO：仅膝部开发证据，建议膝部聚焦论文；肘部 NO-GO",
+  "long_K2_go": {
+    "knee": true,
+    "elbow": false
+  },
+  "frozen_prior_residual_go": {
+    "knee": [],
+    "elbow": []
+  },
+  "development_only": true
+}

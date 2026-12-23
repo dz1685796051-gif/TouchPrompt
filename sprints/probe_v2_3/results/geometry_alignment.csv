@@ -1,0 +1,3 @@
+family,kind,identities,records,hits,valid,true_hit_recalled,near_hidden_surface_50mm,measured_predicted_hit_agreement,common_hit_range_bias_m,common_hit_range_abs_m,hits_gt350_to_prior_fraction,gt_diagnostic_root_offset_m
+elbow,untranslated_K1_geometry,20,80,13930,37534,8926,2125,0.6938242659988277,-0.4561710785135356,0.45618183126223616,0.2921751615218952,0.4923888146877289
+knee,untranslated_K1_geometry,20,80,12943,37624,9256,5371,0.7826653200085052,-0.4893581561660499,0.4901815924597075,0.1368307193077339,0.4923888146877289

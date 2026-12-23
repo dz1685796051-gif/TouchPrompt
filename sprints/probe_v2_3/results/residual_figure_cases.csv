@@ -1,0 +1,5 @@
+method,seed,family,protocol,correct_mm,swapped_mm,distinguishable
+R3,7201,knee,A1,190.89296,191.14641,1
+R3,7201,knee,A2,110.08223,110.04314,1
+R3,7201,elbow,A1,129.84018,129.84018,0
+R3,7201,elbow,A2,243.00601,243.00601,0

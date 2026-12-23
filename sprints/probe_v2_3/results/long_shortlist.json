@@ -1,0 +1,11 @@
+{
+  "selected": "K2long",
+  "comparison": "K1long",
+  "selection_reason": "pilot K2 six-thousand-step knee correct/swapped advantage >=10 mm, frozen-K1 reduction >=10%; K3 not additionally replicated. Same budgets and original architectures.",
+  "seeds": [
+    7201,
+    7202,
+    7203
+  ],
+  "R_family_decision": "separate frozen-prior experiment, not replaced by long K2"
+}
