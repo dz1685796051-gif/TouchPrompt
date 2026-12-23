@@ -1,0 +1,11 @@
+repo,path,symbol,lines,evidence,purpose
+P,start_xiao6.sh,启动参数与感知入口,68-81;124-126,实现,一键入口相机模式
+P,run_xiao6_perception.sh,相机源默认值,67-98,实现,区分内层脚本和一键入口
+P,xiao6_perception.py,grab_frame,660-676,实现,一次抓取左图与注册深度及取帧后时间
+P,xiao6_perception.py,CameraInfo和同步订阅,724-770;846-873;888-952,实现,ROS内参和降级配对
+P,rt_sam_3d/Fast-SAM-3D-Body/sam_3d_body/sam_3d_body_estimator.py,process_one_image,717-734;757-779,实现,模型端输入及未全部发布的骨架与姿态字段
+P,demo_inference_fast_sam_final.py,sam_result_to_mesh,202-254;324-332,实现,通过注册深度修正相机XYZ尺度
+P,demo_inference_fast_sam_final.py,mesh_to_info及法向辅助函数,353-386;428-469;479-495;536-564,实现,顶点两环法向和肩部动作点提取
+P,predefined_action_new.json,massage_shoulder_right,11-17,配置,人体两侧候选及机器人左右字段
+P,xiao6_perception.py,_consumer_loop,2328-2362;2506-2542,实现,发布动作点和网格但不发布完整人体TF
+T,real/export_acupoint_predictions.py,local_to_base及main,32-45;54-106,实现,离线穴位预测CSV并非MT2订阅源

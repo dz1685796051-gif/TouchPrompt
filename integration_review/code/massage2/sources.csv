@@ -1,0 +1,13 @@
+repo,path,symbol,lines,evidence,purpose
+S,config/tasks.yaml,massage_method_2,211-290,配置,部署前置与正式手法启动顺序
+M,config/mt2_param.yaml,阶段序列及力参数,67-86;121-145;190-221,配置,静态序列与名义阈值不是实测值
+M,scripts/inference_message_forwarder.py,build_pose_array及inference_callback,89-141,实现,四点排序和重打戳
+M,src/inference_midpoint_reader.cpp,OnMsg及WorkerLoop,217-310,实现,选较近肩组与最新TF和平滑
+M,src/states/state_pre_approach.cpp,Update及TrackTarget,40-55;258-283,实现,区分持续订阅与实际重规划
+F,src/move_until_contact.cpp,update,115-218,实现,沿运动反向的腕力投影与分侧锁定
+M,src/states/state_approaching.cpp,左右接触与重规划,194-293,实现,首触一侧与另一侧参考的处理
+M,include/massage_technique2/massage_techniques2_fsm.h,UpdateObjectPositionFromCurrentPoses,461-469,实现,反馈双腕均值并非人体位姿
+M,src/states/state_circular_pressure.cpp,Enter及Update,33-42;166-205,实现,圆压以入段指令中心为基准
+M,src/states/state_maintain_force.cpp,UpdateForceTrack,413-475,实现,恒力顺应而非接触期视觉追肩
+M,src/states/state_point_pressure.cpp,Enter及Update,57-125;141-220,实现,点压方向与位置或力反馈
+C,ros2_packages/sim_robot/urdf/mujoco_models/empty_MT2.scene.xml,mhr_frame_sit_visual及obstacle_1_geom,26-49,配置,区分禁用碰撞的MHR与配置为承力的盒体

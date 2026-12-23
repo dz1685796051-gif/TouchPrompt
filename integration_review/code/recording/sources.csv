@@ -1,0 +1,14 @@
+repo,path,symbol,lines,evidence,purpose
+X,bags/xiao6_20261214_202238_blanket_touch10_left_middle_repeat_120s/metadata.yaml,topics_with_message_count,3-122,记录,实际实录时长及17话题计数
+X,audit_xiao6_bags.py,bag读取及相机配组,63-124;159-180,实现,接收时间原点与三路同Header配组
+X,audit_xiao6_bags.py,触觉基线及候选窗,253-315;345-366,实现,区分ADC全手峰及物理建触
+X,calibrate_hand_eye.py,窗内关节与RGB取帧门控,103-122;264-290,实现,明确以峰或关节为锚的配准差异
+X,results/audit_summary.json,rounds,184-223,记录,关节接收间隙和保留窗数
+X,results/calib_candidates/extraction_summary.json,touch,43-62,记录,相机关节及触觉峰跨模态绝对匹配差
+X,results/touch_wrist_gate.csv,重复录制窗内选用样本,10-15,记录,最近关节及腕部覆盖门控
+C,ros2_packages/xlink_driver/src/xlink_driver_component.cpp,腕力与调试触觉发布,3063-3079;3114-3135;3216-3237,实现,区分节点戳与无Header裸数组
+T,assets/tactile/tactile_layout.yaml,layout_id及value_count,7-25;34-52,配置,旧布局不能推作445字节映射
+TP,touchprompt/geometry.py,features,102-104,实现,P2的15维光学坐标接触编码
+TP,touchprompt/hardware.py,same_pixel_events,1-19,实现,区分事后同像素计划代理与真实预发命令
+TP,sprints/probe_v2/scripts/probe_net.py,探测编码,7-11,实现,十字段尝试及有效掩码
+TP,sprints/probe_v2_3/scripts/score23.py,K2long加载与评分路径,8-32,实现,冻结RGB特征及参数依赖

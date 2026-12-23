@@ -1,0 +1,11 @@
+repo,path,symbol,lines,evidence,purpose
+P,meta_info.py,BASE2CAM,39-45,配置,确认人体主链当前为单位阵
+P,xiao6_perception.py,相机TF与棋盘支路,1839-1863;2743-2794,实现,区分棋盘与人体主链
+C,ros2_packages/model_interface/include/model_interface/sensor/camera_tf.h,transformPoint,81-101,实现,查最新变换不等于曝光时刻变换
+C,ros2_packages/sim_robot/urdf/ftl_xleo.urdf,腰颈相机链与腕掌手基链,373-498;915-973;1759-1805,配置,头相机不装在腕上且腕掌和腕手基为并列分支
+F,include/force_control/ft_sensor.h,FTSensorHelper,264-340,实现,从腕传感器轴旋转到控制轴并非指腹力估计
+T,real/build_xleo_gradual_press_dataset.py,build_local_chart,926-974,实现,接触局部chart不等于人体骨架
+X,audit_xiao6_bags.py,background,205-249,实现,静态背景两帧对齐不等于连续人体补偿
+X,results/hand_eye_status.json,status及reasons,2-10,记录,指尖独立标定被实测偏置及可见标注阻断
+X,results/wrist_calibration/diagnostic.json,腕拟合诊断,194-206,记录,静态腕标定与独立指腹验证有别
+TP,sprints/probe_v2_2/scripts/common22.py,MHR解码与光学轴,29-41,实现,区分模型原生坐标与光学坐标

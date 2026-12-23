@@ -1,0 +1,13 @@
+repo,path,symbol,lines,evidence,purpose
+V,configs/scenario2_visuotactile.yaml,阶段时长配置,5-11,配置,每点按压时长与带载转移时段
+V,src/vt3dbody/scenario2.py,run,208-215;295-305;324-350,实现,局部参考进入控制且四指承载有检查
+V,src/vt3dbody/four_finger.py,Contacts.read及Reference.solve,44-84;112-135;146-160,实现,筛承力对及控制参考求解
+V,src/vt3dbody/observations.py,camera_frame,89-103,实现,合成相机光学系及世界变换
+V,src/vt3dbody/visuotactile.py,backproject及fit_local_surface及geometry_posterior,14-85,实现,深度反投影局部平面和GP
+V,src/vt3dbody/visuotactile.py,VisuotactileSession.capture及collect,155-190;211-246,实现,冻结视觉基线与选取指定刚体触点
+V,src/vt3dbody/visuotactile.py,complete_point及command,232-318,实现,事件时刻换系与下一参考消费
+V,src/vt3dbody/mapping.py,touch_plane_update,114-131,实现,局部几何地图连续更新
+V,src/vt3dbody/local_audit.py,audit_local,159-188,实现,从trace核对实际参考与第二点有效时段
+H,local_updates.json,completed_candidate_id及next_reference_consumed,33-62;94-124;156-185;227-241,记录,两点更新与一次消费的仿真时刻
+H,local_independent_audit.json,checks及integration_steps_during_audit,2-35,记录,核验实际触点不同且未重新积分
+H,report.json,scope及visuotactile,97-113,记录,轻量局部闭环不等于生产手法与穴位验证
