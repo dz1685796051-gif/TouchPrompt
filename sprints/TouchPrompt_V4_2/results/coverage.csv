@@ -1,0 +1,10 @@
+group,events,both_miss,single_only,simultaneous,sequential,classified
+all,4000,0,1221,7,2772,3993
+static,800,0,243,3,554,797
+rigid5,800,0,246,0,554,800
+rigid15,800,0,240,3,557,797
+rigid30,800,0,241,0,559,800
+shrug,800,0,251,1,548,799
+visible_0,2390,0,1097,4,1289,2386
+visible_1,1596,0,124,3,1469,1593
+visible_2,14,0,0,0,14,14

@@ -1,0 +1,28 @@
+{
+  "seed": 7201,
+  "train_events": 20000,
+  "dev_events": 4000,
+  "distance_events": 2772,
+  "classification_events": 3993,
+  "train_identities": 100,
+  "dev_identities": 20,
+  "OOF_folds": 5,
+  "OOF_distance_replay_max_m": 0.0,
+  "frozen_predictions_exact": true,
+  "parameters": {
+    "F0": 5864,
+    "F2": 3618,
+    "F1": 5506,
+    "F3": 5506,
+    "F4": 5506,
+    "F5": 5516
+  },
+  "gate_confidence_p10_median_p90": [
+    0.37110292315483095,
+    0.48026642203330994,
+    0.6626550316810608
+  ],
+  "timing_device": "x86_64",
+  "torch_version": "2.5.1+cu118",
+  "torch_threads": 1
+}
