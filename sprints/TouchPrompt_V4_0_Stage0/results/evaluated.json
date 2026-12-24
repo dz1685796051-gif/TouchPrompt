@@ -1,0 +1,9 @@
+{
+  "dev_identities": 20,
+  "dev_rows": 16000,
+  "distance_rows": 13558,
+  "bootstrap_unit": "paired identity; 4000 replicates; P90/P95=mean of per-ID percentiles",
+  "shuffle_matched": 16000,
+  "unique_static_noiseless_attempts": 1600,
+  "rigid_decomposition": "Kabsch full mesh for diagnosis only: truth minus prior = rigid displacement plus residual; center/span separately reported"
+}

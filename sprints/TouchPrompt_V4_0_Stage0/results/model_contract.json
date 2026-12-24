@@ -1,0 +1,28 @@
+{
+  "seed": 7201,
+  "steps": 1000,
+  "batch": 256,
+  "split": "M000–M099 train; M130–M149 dev",
+  "models": [
+    "B0",
+    "B1",
+    "B2",
+    "B3",
+    "B4",
+    "B5",
+    "B6",
+    "B7",
+    "B8",
+    "Vfree"
+  ],
+  "mlp": "48-48 ReLU; B1/Vfree/B6 identical input width and parameter count; B1/B6 identical sample gates",
+  "inputs": "observable query RGB-D prior geometry and local normal/covariance; t0 locked rays and initial prior; estimated registration using up to query frame; first measured scalar residual only where specified",
+  "distance": "always return bounded estimate on all target hits even if classifier predicts miss; no scoring on target miss",
+  "classification": "B0 prior ray hit; B2/B3 finite axial proxy; learned hit logit. Gate fallback = B0",
+  "B4": "affine least-bias multioutput regression on measured residual only, trained Huber and logistic, added to RGB-D baseline",
+  "B5": "48-48 MLP on scalar contact residual only, added to RGB-D baseline",
+  "B3": "MT2 single lock direction, 430 mm wrist distance, surface substituted for wrist, preserve target visual transverse coordinates; not a measured wrist action",
+  "B7": "same B6 checkpoint, shuffled scalar within direction, side, motion, occluder, noise, first state; unmatched retained B6 value and excluded from paired gain",
+  "B8": "same weights and gate, actual scalar set to zero",
+  "Vfree": "visual only, no use of actual contact or gate; trained and evaluated including first misses"
+}

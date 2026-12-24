@@ -1,0 +1,52 @@
+{
+  "modes": [
+    "static",
+    "axial-50",
+    "axial-30",
+    "axial-15",
+    "axial-5",
+    "axial+5",
+    "axial+15",
+    "axial+30",
+    "axial+50",
+    "perp-30",
+    "perp-15",
+    "perp-5",
+    "perp+5",
+    "perp+15",
+    "perp+30",
+    "yaw-10",
+    "yaw-5",
+    "yaw-3",
+    "yaw+3",
+    "yaw+5",
+    "yaw+10",
+    "shrug",
+    "mix_pos",
+    "mix_neg",
+    "rigid5",
+    "rigid15",
+    "rigid30"
+  ],
+  "history": "static t0 RGB-D only; freeze both t1 origin/direction; t2 movement completed and held constant throughout t3-t5; alternative worlds, no interpolation or moving-during-approach claim",
+  "speed_m_s": 0.05,
+  "simultaneous_tolerance_m": 0.00025,
+  "axial": "robot base Y",
+  "perpendicular": "robot base X (one orthogonal direction)",
+  "rotation": "base Z around t0 visually predicted shoulder center",
+  "mixed": "signed 15 mm on base X and Y plus signed 5 deg rotation",
+  "current_available": [
+    "static",
+    "rigid5",
+    "rigid15",
+    "rigid30",
+    "shrug"
+  ],
+  "oracle": "known rigid transform of visual mesh; for shrug whole-body best fit rigid GT-to-GT diagnostic only",
+  "statuses": [
+    "none",
+    "single",
+    "simultaneous",
+    "sequential"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "train_rows": 106951,
+  "dev_pairs": 21600,
+  "matched": 21400,
+  "eligible_dev": 21462,
+  "timing": "winner stops at first; other advances for 5 ms tie-resolution, capped at command limit. At window end both poses, time, winner and no opposite contact are observed. All regressions subtract current other progress.",
+  "features": "frozen historical RGB-D, robot event state; train Vfree travel from A identity-held-out predictions; dev from frozen Vfree",
+  "T7": "matched across identities on motion/occluder/shoulder/first member/eligibility, never future outcome; only redundant scalar is shuffled, not a physical counterfactual",
+  "MatchedVisual": "identical MLP, updates and shared information, residual channel zero; delta reconstructible from winner progress and historical predicted intersection",
+  "T8": "privileged rigid transform on historical predicted mesh; shrug uses best whole-body rigid fit",
+  "classification": "future opposite hit on unilateral triggers only; geometric hits must be ahead; Vfree probability is unconditioned full-ray baseline",
+  "VisualComp": "fallback to identity on failed registration; separate registered_now group",
+  "units": "MAE and gain mm; classification gain percentage points; Pearson identity-mean; 4000 identity resamples"
+}

@@ -1,0 +1,14 @@
+{
+  "rows": 129600,
+  "train_rows": 108000,
+  "dev_rows": 21600,
+  "unique_keys": 129600,
+  "event_counts": [
+    733,
+    39072,
+    454,
+    89341
+  ],
+  "all_event_labels_reconstructed": true,
+  "crc_ok": true
+}

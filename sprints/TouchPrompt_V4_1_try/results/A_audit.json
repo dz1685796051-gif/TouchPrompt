@@ -1,0 +1,44 @@
+{
+  "folds": [
+    {
+      "fold": 0,
+      "fit_id_count": 80,
+      "held_id_count": 20,
+      "overlap": 0
+    },
+    {
+      "fold": 1,
+      "fit_id_count": 80,
+      "held_id_count": 20,
+      "overlap": 0
+    },
+    {
+      "fold": 2,
+      "fit_id_count": 80,
+      "held_id_count": 20,
+      "overlap": 0
+    },
+    {
+      "fold": 3,
+      "fit_id_count": 80,
+      "held_id_count": 20,
+      "overlap": 0
+    },
+    {
+      "fold": 4,
+      "fit_id_count": 80,
+      "held_id_count": 20,
+      "overlap": 0
+    }
+  ],
+  "source_training_rows": 80000,
+  "source_training_valid": 67450,
+  "dev_rows": 16000,
+  "dev_valid": 13570,
+  "dev_invalid": 0,
+  "dev_valid_misses": 2430,
+  "correct_replay_max_m": 5.960464477539063e-08,
+  "B1_B6_miss_exact_B0": true,
+  "OOF": "Vfree replica 5 identity-held folds; train-only scaling per fold, 1000 steps each; dev uses untouched frozen Vfree. Residual 600 steps with only valid observations.",
+  "matched_shuffle": 16000
+}
