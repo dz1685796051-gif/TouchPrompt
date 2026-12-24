@@ -1,0 +1,13 @@
+{
+  "mode": "full",
+  "geometry_dev_frames": 2000,
+  "learned_dev_frames": 2000,
+  "expected_dev_frames": 2000,
+  "seed": 7201,
+  "step": 6000,
+  "independent_static_commands": 1600,
+  "hit": 1357,
+  "contam30": 0,
+  "learned_evaluation_complete": true,
+  "strict_counterfactual": "未构造通过同图同命令同历史审核的严格对子"
+}

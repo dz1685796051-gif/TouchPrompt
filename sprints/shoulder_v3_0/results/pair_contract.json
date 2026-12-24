@@ -1,0 +1,9 @@
+{
+  "validation_frames": 2000,
+  "attempt_noise_queries": 16000,
+  "shuffled_eligible": 15994,
+  "strict_matched_queries": 0,
+  "strict_swapped_status": "NA: no pair passed identical observed history, camera, crop, locked command and distinct hidden outcome gates",
+  "shuffle": "fixed derangement within k/noise/motion/occlusion/estimated-validity across dev identities; unmatched retained in main, contrast coverage separate",
+  "positive_advantage": "error(control) minus error(correct)"
+}

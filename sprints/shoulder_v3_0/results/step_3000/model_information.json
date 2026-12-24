@@ -1,0 +1,67 @@
+{
+  "prompt": {
+    "explicit_uv": true,
+    "fourier_uv": false,
+    "uv_attention_bias": true,
+    "uv_local_selection": false,
+    "visual_keys": "all 1024; no hard local lookup",
+    "visibility": true,
+    "event_3d": true,
+    "visual_camera": "same RGB-D prior, SAM tokens, calibration and crop",
+    "motion": "estimated",
+    "decoder_suffix": true,
+    "valid_gate": "same observed gate except no_history uses stale validity"
+  },
+  "no_uv": {
+    "explicit_uv": false,
+    "fourier_uv": false,
+    "uv_attention_bias": false,
+    "uv_local_selection": false,
+    "visual_keys": "all 1024; no hard local lookup",
+    "visibility": true,
+    "event_3d": true,
+    "visual_camera": "same RGB-D prior, SAM tokens, calibration and crop",
+    "motion": "estimated",
+    "decoder_suffix": true,
+    "valid_gate": "same observed gate except no_history uses stale validity"
+  },
+  "no_history": {
+    "explicit_uv": true,
+    "fourier_uv": false,
+    "uv_attention_bias": true,
+    "uv_local_selection": false,
+    "visual_keys": "all 1024; no hard local lookup",
+    "visibility": true,
+    "event_3d": true,
+    "visual_camera": "same RGB-D prior, SAM tokens, calibration and crop",
+    "motion": "stale",
+    "decoder_suffix": true,
+    "valid_gate": "same observed gate except no_history uses stale validity"
+  },
+  "external": {
+    "explicit_uv": true,
+    "fourier_uv": false,
+    "uv_attention_bias": true,
+    "uv_local_selection": false,
+    "visual_keys": "all 1024; no hard local lookup",
+    "visibility": true,
+    "event_3d": true,
+    "visual_camera": "same RGB-D prior, SAM tokens, calibration and crop",
+    "motion": "estimated",
+    "decoder_suffix": false,
+    "valid_gate": "same observed gate except no_history uses stale validity"
+  },
+  "prior_only": {
+    "explicit_uv": false,
+    "fourier_uv": false,
+    "uv_attention_bias": false,
+    "uv_local_selection": false,
+    "visual_keys": "all 1024; no hard local lookup",
+    "visibility": false,
+    "event_3d": false,
+    "visual_camera": "same RGB-D prior, SAM tokens, calibration and crop",
+    "motion": "estimated",
+    "decoder_suffix": true,
+    "valid_gate": "same observed gate except no_history uses stale validity"
+  }
+}

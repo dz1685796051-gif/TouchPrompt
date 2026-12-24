@@ -1,0 +1,8 @@
+{
+  "unique_attempts": 1600,
+  "hits": 1357,
+  "raw_hit_rate": 0.848125,
+  "invalid_command_rate": 0.0,
+  "effective_model_invalid_fraction": 0.15975000000000006,
+  "all_failed_retained": true
+}
