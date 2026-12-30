@@ -1,0 +1,9 @@
+scope,stage,archived_first_stop,ideal_ray_hit,ideal_ray_miss,attempts,prepositioned,valid,finite_hits
+archived_P2,preposition_IK,pre_ik_no_solution,0,4,4,0,0,0
+archived_P2,preposition_transit,pre_robot_self_collision,0,23,23,0,0,0
+archived_P2,preposition_transit,pre_other_link_bounding_guard,4,12,16,0,0,0
+archived_P2,probe,robot_self_collision,0,4,4,4,0,0
+archived_P2,probe,other_link_bounding_guard,0,1,1,1,0,0
+archived_P2,probe,capsule_sampling_guard,1,0,1,1,0,0
+archived_P2,probe,complete_miss,0,30,30,30,30,0
+archived_P2,probe,finger_contact,1,0,1,1,1,1

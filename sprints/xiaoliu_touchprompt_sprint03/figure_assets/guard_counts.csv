@@ -1,0 +1,7 @@
+policy,verdict,attempts
+P1,confirmed_collision,6
+P1,conservative_false_alarm_at_stored_configuration,9
+P2,confirmed_collision,9
+P2,conservative_false_alarm_at_stored_configuration,9
+P3,confirmed_collision,8
+P3,conservative_false_alarm_at_stored_configuration,10

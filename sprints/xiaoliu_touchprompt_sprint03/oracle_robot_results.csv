@@ -1,0 +1,4 @@
+arm,level,status,attempts,outcome,reason
+O0,robot_execution,not_run,,,human pilot first-contact uncertainty gate did not pass; protections retained
+O1,robot_execution,not_run,,,human pilot first-contact uncertainty gate did not pass; protections retained
+O2,robot_execution,not_run,,,human pilot first-contact uncertainty gate did not pass; protections retained

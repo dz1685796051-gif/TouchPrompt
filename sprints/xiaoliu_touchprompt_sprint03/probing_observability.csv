@@ -1,0 +1,12 @@
+sprint03_status,scope,identity,policy,attempts,paired_commands,jointly_valid,informative_pairs,informative_per_all,both_hit_range_diff_6mm,hit_disagreement,state,preposition,effective_hits,complete_misses,collisions,guard_stops,failures,ik_endpoint_solutions,home_solutions,multistart_rescues,ideal_hits,reach_rate,effective_hit_rate,full_miss_rate,collision_rate,guard_rate,failure_rate,identities,probe_mm,swapped_mm,command_valid_mm,valid_only_mm,training_mean_mm,reason
+archived_S02_not_a_new_rollout,paired_pose,M130,P2,20,10,5,0,0.0,0,0,,,,,,,,,,,,,,,,,,,,,,,,
+archived_S02_not_a_new_rollout,paired_pose,M131,P2,20,10,0,0,0.0,0,0,,,,,,,,,,,,,,,,,,,,,,,,
+archived_S02_not_a_new_rollout,paired_pose,M132,P2,20,10,4,0,0.0,0,0,,,,,,,,,,,,,,,,,,,,,,,,
+archived_S02_not_a_new_rollout,paired_pose,M133,P2,20,10,5,0,0.0,0,0,,,,,,,,,,,,,,,,,,,,,,,,
+archived_S02_not_a_new_rollout,execution,all_robot_development,P2,40,,,,,,,0,18,1,14,12,11,25,38,38,0,3,0.45,0.025,0.35,0.3,0.275,0.625,,,,,,,
+archived_S02_not_a_new_rollout,execution,all_robot_development,P2,40,,,,,,,1,19,0,16,15,7,24,38,38,0,3,0.475,0.0,0.4,0.375,0.175,0.6,,,,,,,
+archived_S02_not_a_new_rollout,execution,all_robot_development,P2,80,,,,,,,both,37,1,30,27,18,49,76,76,0,6,0.4625,0.0125,0.375,0.3375,0.225,0.6125,,,,,,,
+archived_S02_not_a_new_rollout,LOIO_endpoint,,P2,,,,,,,,,,,,,,,,,,,,,,,,,4,281.69892206790854,281.69892206790854,343.54222042553414,280.2900104335418,268.7959899902344,
+not_run,,,P5,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,human range validation and hypothesis coverage did not pass
+not_run,,,P6,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,human range validation and hypothesis coverage did not pass
+not_run,,,P7,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,human range validation and hypothesis coverage did not pass

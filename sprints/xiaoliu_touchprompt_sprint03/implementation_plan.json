@@ -1,0 +1,7 @@
+{
+  "status": "frozen before hypothesis or human narrow-phase scoring",
+  "visible_filter": "All candidate raster comparisons restricted to rows above the panel. Require aligned visible silhouette IoU >= unchanged G1 minus 0.01 and depth MAE over overlap <= unchanged G1 plus 0.002 m and finite. No use of hidden GT for the baseline or the thresholds.",
+  "coverage_draw": "numpy default_rng(303130), 64 without replacement from lexical order of 100 x 4 x 2 historical training identity/pair/state keys, nested prefixes 16/32/64 shared across development identities. No candidate added after scoring.",
+  "shape_query": "Bullet GJK, true sphere/capsule radius, zero triangle and box manufacturing margin; triangle broad-phase bound includes the whole face, not only the nearest vertex. Static only unless a verified sweep is reported.",
+  "human_range": "Refine archived finite-hit intervals using forward kinematics on joint-space interpolation, compare against archived projected surface range without silently correcting historical valid observations. Grazing or overlapping-at-start cannot establish a clean bracket. Report delta of centre travel and delta of projected surface witness separately; no substitution."
+}
