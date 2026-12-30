@@ -1,0 +1,33 @@
+{
+  "data": "executed simulation; no real robot or human",
+  "fixed_identity": "M130",
+  "base_axes_range_m": [
+    [
+      -1,
+      1
+    ],
+    [
+      -1,
+      0.5
+    ],
+    [
+      0.5,
+      2.15
+    ]
+  ],
+  "view_elev_az_deg": [
+    30,
+    -65
+  ],
+  "mesh_error_colour_mm": [
+    0,
+    600
+  ],
+  "image_viewport_px": [
+    0,
+    512,
+    512,
+    0
+  ],
+  "scope": "actual body meshes/heatmaps and paths rendered locally only; workspace aggregate and numeric charts for release"
+}

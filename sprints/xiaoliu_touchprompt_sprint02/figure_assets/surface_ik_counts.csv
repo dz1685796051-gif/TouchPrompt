@@ -1,0 +1,5 @@
+identity,subset,vertices_sampled,ik_self_clear,ik_self_collision_only,no_solution,definition
+M130,visual_prior_surface,96,11,61,24,"finger centre at surface, fixed approach, endpoint only; no collision with human assessed"
+M131,visual_prior_surface,96,8,59,29,"finger centre at surface, fixed approach, endpoint only; no collision with human assessed"
+M132,visual_prior_surface,96,9,61,26,"finger centre at surface, fixed approach, endpoint only; no collision with human assessed"
+M133,visual_prior_surface,96,10,61,25,"finger centre at surface, fixed approach, endpoint only; no collision with human assessed"

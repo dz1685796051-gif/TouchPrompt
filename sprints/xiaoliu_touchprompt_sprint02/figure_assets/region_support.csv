@@ -1,0 +1,21 @@
+identity,region,sampled,no_ik,collision_only,endpoint_clear
+M130,R thigh / knee,14,0,14,0
+M130,R shin / foot,8,5,1,2
+M130,L thigh / knee,11,0,8,3
+M130,L shin / foot,7,6,0,1
+M130,other surface,56,13,38,5
+M131,R thigh / knee,12,0,12,0
+M131,R shin / foot,8,6,0,2
+M131,L thigh / knee,12,0,12,0
+M131,L shin / foot,10,8,0,2
+M131,other surface,54,15,35,4
+M132,R thigh / knee,13,1,12,0
+M132,R shin / foot,9,6,1,2
+M132,L thigh / knee,12,0,10,2
+M132,L shin / foot,7,6,0,1
+M132,other surface,55,13,38,4
+M133,R thigh / knee,12,0,12,0
+M133,R shin / foot,8,6,0,2
+M133,L thigh / knee,11,0,9,2
+M133,L shin / foot,7,6,0,1
+M133,other surface,58,13,40,5

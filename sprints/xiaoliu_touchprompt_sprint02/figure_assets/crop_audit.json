@@ -1,0 +1,20 @@
+[
+  {
+    "case": "M130 historical RGB",
+    "box": "default_without_detector",
+    "supplied_K_max_abs": 0.0,
+    "max_corner_shift_from_archived_crop_px": 0.0,
+    "camera_t_shift_from_cache_mm": 0.0,
+    "mesh_shift_from_cache_mm": 0.0,
+    "mhr_redecode_max_mm": 0.0006848052294117224
+  },
+  {
+    "case": "M130 historical RGB",
+    "box": "explicit_511",
+    "supplied_K_max_abs": 0.0,
+    "max_corner_shift_from_archived_crop_px": 0.8485539650297335,
+    "camera_t_shift_from_cache_mm": 23.628927767276764,
+    "mesh_shift_from_cache_mm": 34.59044545888901,
+    "mhr_redecode_max_mm": 0.0005990192448734888
+  }
+]

@@ -1,0 +1,6 @@
+scope,identity,count,self_clear,self_collision,voxel_m,occupied_xyz_voxels,occupied_position_direction_bins,sampled_directions,position_min_m,position_max_m,within_50mm_cost,within_100mm_cost,median_cost_m
+FK_scan,,8192,888,7304,0.04,805,877,32,"[-0.5290168196555681, -0.9237937919437792, 0.7140448987471174]","[0.7927708221444907, 0.25779919246762534, 2.093259733315476]",,,
+prior_surface_direction_support,M130,18439,,,,,,,,,127,1671,0.19393592797227593
+prior_surface_direction_support,M131,18439,,,,,,,,,114,1616,0.1918700868259213
+prior_surface_direction_support,M132,18439,,,,,,,,,117,1868,0.18860956847637422
+prior_surface_direction_support,M133,18439,,,,,,,,,103,1514,0.1959240448011176
