@@ -1,0 +1,11 @@
+scope,case,budget,attempts,preposition_reached,hits,valid,misses,failures,collision_or_guard_stops,reach_rate,effective_hit_rate,failure_rate,algorithm_ms,outcomes,human_independent_effect
+human_kinematics_dev_same_mesh,reachable_M130,0,0,0,0,0,0,0,0,,,,0,{},not_tested
+human_kinematics_dev_same_mesh,reachable_M130,1,1,0,0,0,0,1,0,0.0,0.0,1.0,8.998855948448181,"{""preposition_unreachable"": 1}",not_tested
+human_kinematics_dev_same_mesh,reachable_M130,3,3,0,0,0,0,3,0,0.0,0.0,1.0,23.263494949787855,"{""preposition_unreachable"": 3}",not_tested
+human_kinematics_dev_same_mesh,reachable_M130,5,5,0,0,0,0,5,0,0.0,0.0,1.0,37.31535095721483,"{""preposition_unreachable"": 5}",not_tested
+human_kinematics_dev_same_mesh,reachable_M130,10,10,0,0,0,0,10,0,0.0,0.0,1.0,72.36912404187024,"{""preposition_unreachable"": 10}",not_tested
+engineering_fixture,reachable_fixture,0,0,0,0,0,0,0,0,,,,0,{},not_tested
+engineering_fixture,reachable_fixture,1,1,1,1,1,0,0,0,1.0,1.0,0.0,3.803377039730549,"{""hit"": 1}",not_tested
+engineering_fixture,reachable_fixture,3,3,3,3,3,0,0,0,1.0,1.0,0.0,11.438270099461079,"{""hit"": 3}",not_tested
+engineering_fixture,reachable_fixture,5,5,5,5,5,0,0,0,1.0,1.0,0.0,27.70754834637046,"{""hit"": 5}",not_tested
+engineering_fixture,reachable_fixture,10,10,7,5,7,2,3,1,0.7,0.5,0.3,80.86201339028776,"{""hit"": 5, ""miss"": 2, ""non_target_obstacle_contact"": 1, ""preposition_unreachable"": 2}",not_tested

@@ -1,0 +1,21 @@
+{
+  "camera": "optical XYZ metres, pinhole from frame.K; identical for all methods",
+  "unit": "mm",
+  "error_range": [
+    0,
+    250
+  ],
+  "cmap": "viridis",
+  "viewport_px": [
+    0,
+    512,
+    512,
+    0
+  ],
+  "mask": "hidden_mask from frame.npz; mixed boundary faces not drawn",
+  "preselected": [
+    "M130",
+    "SI000"
+  ],
+  "clip_display_only": true
+}
