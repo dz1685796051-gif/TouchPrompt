@@ -1,0 +1,10 @@
+item,observable,source_locator,limitation
+hand_identity,Right F0 distal link capsule,hardware/models/xleo/xleo.xml:383-393; xleo_control/ARM_SHAKING.md:13-15,Model identity not a sensor reading
+right_hand,UInt8MultiArray /right/tactile_taxel; supported F0 fingertip slice [105:190) on matched 360/396/424 layouts,xlink_driver/src/xlink_driver_component.cpp:3176-3198; force_control/src/hand_payload_decoder.cpp:42-50,Check deployed firmware length and map; different 445-entry left-hand stream is not evidence about right F0
+trigger,Thresholded active taxel count >0; baseline/noise and hysteresis,force_control/src/tactile_signal_processor.cpp:189-238; force_control/src/force_tactile_monitor_node.cpp:297,Default right.hand.f1.tip is not F0; no F0 sample for this sprint
+localization,Weighted local centre of pressure if matched metric taxel geometry,force_control/src/force_tactile_feature_builder.cpp:122-141,Not measured skin XYZ; no verified right F0 patch-to-probe/calibration uncertainty
+wrist,WrenchStamped force and torque,xlink_driver/src/xlink_driver_component.cpp:2806-2836,Wrist resultant cannot uniquely localize or identify the contacting finger
+encoders,JointState with names and positions; configured EE FK and base PoseStamped,xlink_driver/src/xlink_driver_component.cpp:2908-2959;3068-3074,EE frame not distal capsule centre; require complete named chain
+synchronization,Hand taxels lack header; arrival-time matching; timeout 100ms and skew gate 30ms,force_control/src/force_tactile_monitor_node.cpp:119-132; force_control/FORCE_TACTILE_CONTROL.md:468-472,Software settings not measured latency or calibrated position error
+optical_transform,Synthetic rigid optical-to-base matrix and inverse saved per scene,S04 oracle_M130/commands.npz:B,No hardware hand-eye validation; left F1 calibration is not evidence for right F0
+contact_geometry,Model radius 12 mm; axial half length 10 mm; pole-to-pole length 44 mm,MJCF col_LINK_F0_R2 and runtime geom_size,Model matches prior simulator; no physical metrology tolerance supplied
