@@ -1,0 +1,30 @@
+{
+  "parent": "beafb8f3",
+  "decisions": [
+    {
+      "item": "Learning-based Prompt Contribution",
+      "decision": "NO-GO",
+      "note": "A3 未接触任务区相对 G1 改善 23.9% (门槛 10%)；相对 A5/KinematicMAP 的直接配对 bootstrap 为 7.82 mm, CI [-0.48,16.35]；A3 全身/可见区退化 29.62/36.67 mm (门槛各 <=2 mm)；正确-交换配对收益下界 1.72 mm；空/无效/低可靠条件下仍有 2 个方法-条件组合产生无依据参数变化。门槛 4：A3 相对等预算增强 MAP A6 (87.18 mm) 的配对差异 21.13 mm CI [11.88,32.12]，即局部区域有明确优势，但 L3 相对 A6 的配对差异 -0.03 mm CI [-0.62,0.75] 跨 0，且视觉一致性门槛未通过。学习式 Prompt 未在保持视觉几何的同时形成可声明的创新优势；按冻结门槛停止扩展网络。"
+    },
+    {
+      "item": "Visual Consistency",
+      "decision": "NO-GO",
+      "note": "A3 全身平均 90.03 mm vs G1 60.41 mm；可见区 92.68 mm vs G1 56.00 mm。可见 RGB-D 筛选只用于候选接受/拒绝，不用于读取 GT 误差调参。A6/L3 的筛选前可见深度 MAE 与拒绝率见 figure_assets/null_reliability.csv 与 figure_assets/method_summary06.csv。"
+    },
+    {
+      "item": "Physical Measurement Compatibility",
+      "decision": "HOLD",
+      "note": "十维事件语义与区间误差保持；十五维理想射线皮肤点仅是模拟点观测，有限探头中心行程不是皮肤点。部署形态桥只能生成带区间约束的派生几何假设，且必须与等信息的几何区间法比较。真机 taxel、腕力、编码器时基、贴片到 FK 与手眼标定全部待确认，无合成噪声替代。"
+    },
+    {
+      "item": "Robot Feasibility",
+      "decision": "NO-GO",
+      "note": "S06_workspace_screen_01 的 10 个候选命令中，合法位置-方向组合 0，端点+行程联合可行 0，保守过渡保护 10。38 个查看器关节是枚举而非 38 个可规划自由度；S02/S05 离线模拟器只采样 7 个右臂关节，其余锁 home。未启动完整探测矩阵与锁定 GT Oracle。"
+    },
+    {
+      "item": "RA-L Readiness",
+      "decision": "NO-GO",
+      "note": "五项开发门槛未整体通过；无正式独立测试身份、无真机传感器准备完成、无联合实验、无投稿审批。下一步优先传感器表示与观测分布、机器人可达布置，而不是扩大网络或重跑完整矩阵。"
+    }
+  ]
+}

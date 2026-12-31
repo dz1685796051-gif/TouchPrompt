@@ -1,0 +1,17 @@
+scope,item,value,unit
+DOF_audit,viewer_hinge_slide_joints,38,enumeration
+DOF_audit,sampled_planning_dimensions,7,right_arm_joints
+DOF_audit,FK_states,8192,samples
+DOF_audit,self_collision_free_FK_states,888,samples
+DOF_audit,self_collision_free_fraction,0.1083984375,ratio
+DOF_audit,limits_checked,1,bool
+placement_freeze,scene,S06_workspace_screen_01,id
+placement_freeze,layout_sha256,19b6bbc980d4364b40b1504cedc43a06d28de6e1b8055f98b786f493781b6ba9,sha256
+placement_freeze,task_region_vertices,762,vertices
+transit_guard,corridor_radius_mm,120.0,mm
+transit_guard,required_clearance_mm,32.0,mm
+transit_guard,minimum_transit_states,3,states
+result,commands_screened,10,commands
+result,legal_position_direction,0,commands
+result,endpoint_and_stroke_feasible,0,commands
+result,transit_protected,10,commands

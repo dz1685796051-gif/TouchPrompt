@@ -1,0 +1,26 @@
+{
+ "parent": "beafb8f3",
+ "scope": "Sprint06 measurement/observation contract. Frozen before the new frozen-weight controls. No new sensor data, no synthetic noise, no calibration values and no human-contact recordings are introduced.",
+ "native_event_10d": {
+  "fields": ["origin_x", "origin_y", "origin_z", "unit_direction_x", "unit_direction_y", "unit_direction_z", "max_stroke_m", "observed_projected_center_travel_m", "hit", "valid"],
+  "origin": "commanded finite-capsule centre start, measured in the robot base frame after a recorded hand-eye transform",
+  "unit_direction": "commanded axial direction of the finite stroke",
+  "max_stroke_m": "commanded axial travel limit of the centre",
+  "observed_projected_center_travel_m": "encoder-FK-derived centre travel projected on the commanded axis, from a negative-to-positive trigger sample pair; a complete miss uses max_stroke_m with hit=0",
+  "hit": "binary command-level contact trigger",
+  "valid": "measurement validity flag; monotone forward samples, lo>=0, hi<=max_stroke, interval width<=6 mm, transverse upper<=5 mm"
+ },
+ "interval_fields": ["center_lo_m", "center_hi_m", "center_interval_mm", "transverse_upper_mm", "surface_ball_radius_mm"],
+ "probe_geometry": {"radius_m": 0.012, "half_axis_m": 0.010, "axial_offset_m": 0.022},
+ "ideal_ray_15d": "Simulated point observation used only by the frozen P2/P2-Metric forward: origin(3), direction(3), range midpoint, hit, valid, confidence and 3-D point variance. It is NOT a sensor skin XYZ and NOT a finite-centre travel.",
+ "gt_witness": "GT surface witness points and their projected range are simulation truth or explicitly labelled Oracle inputs; they are never treated as real-machine measurements or network inputs.",
+ "deployment_bridge": "A labelled geometric bridge may convert a finite centre-travel interval into an interval-constrained forward cap point using the known (radius + half_axis) axial offset with inflated uncertainty. Its output is a derived geometric hypothesis, never a measured skin point; any use must be compared with an equal-information geometric interval method.",
+ "free_space": "A complete miss constrains free space along the whole stroke; it is not a hit point.",
+ "interface_status": {"P2_15d_point_interface_vs_unlabelled_finite_center_travel": "incompatible_without_bridge", "bridge_tested_on_real_sensor": false},
+ "acceptance_observables": ["stored RGB", "visible depth", "command", "valid/hit flags", "centre range interval width", "known probe geometry"],
+ "forbidden_for_selection": ["GT errors", "GT skin points", "GT witness range", "SI000-SI049", "post hoc threshold changes"],
+ "null_conditions": ["no_contact", "invalid", "low_reliability", "swapped"],
+ "null_rule": "No-contact, invalid-contact and low-reliability conditions must not produce unsupported body parameter changes; the fallback is the frozen G1 mesh.",
+ "confirmed_from_previous_sprints": ["12 historical geometric touches", "10 finite-centre travel estimates under simulated binary trigger plus encoder FK", "4 jointly valid historical pairs", "encoder-FK interval estimator audited against locked Oracle bracket"],
+ "unconfirmed": ["real taxel trigger", "right F0 taxel count and layout", "wrist wrench", "encoder timestamp alignment", "patch-to-FK and hand-eye calibration", "human contact data"]
+}
