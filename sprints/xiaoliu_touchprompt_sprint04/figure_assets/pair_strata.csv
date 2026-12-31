@@ -1,0 +1,17 @@
+level,geometry,image_identical,identities,pairs,joint_valid,hit_discord,range_discord
+V0,ray,0,20,200,158,45,57
+V0,ray,1,0,0,0,0,0
+V0,capsule,0,20,200,121,33,51
+V0,capsule,1,0,0,0,0,0
+V1,ray,0,20,200,171,61,54
+V1,ray,1,0,0,0,0,0
+V1,capsule,0,20,200,123,44,43
+V1,capsule,1,0,0,0,0,0
+V2,ray,0,20,200,148,15,22
+V2,ray,1,0,0,0,0,0
+V2,capsule,0,20,200,121,13,19
+V2,capsule,1,0,0,0,0,0
+V3,ray,0,0,0,0,0,0
+V3,ray,1,20,200,194,6,8
+V3,capsule,0,0,0,0,0,0
+V3,capsule,1,20,200,189,3,10

@@ -1,0 +1,5 @@
+level,n,root_in_unmasked_frame,root_patch_visible,Rhip_in_unmasked_frame,Rhip_patch_visible,Lhip_in_unmasked_frame,Lhip_patch_visible,Rknee_in_unmasked_frame,Rknee_patch_visible,Lknee_in_unmasked_frame,Lknee_patch_visible,Rankle_in_unmasked_frame,Rankle_patch_visible,Lankle_in_unmasked_frame,Lankle_patch_visible
+V0,40,40,2,40,3,40,4,40,40,40,40,40,34,40,40
+V1,40,40,2,40,3,40,4,40,40,40,40,25,22,2,3
+V2,40,40,2,40,3,40,4,0,0,0,0,0,1,0,0
+V3,40,0,0,0,0,0,0,0,0,0,0,0,0,0,0

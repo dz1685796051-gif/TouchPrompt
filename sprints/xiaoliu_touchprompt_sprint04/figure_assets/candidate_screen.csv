@@ -1,0 +1,5 @@
+level,levels_per_pose,mean_retained,empty_pools,identity_joint_coverage
+V0,64,0.0,8,0
+V1,64,0.0,8,0
+V2,64,3.0,1,0
+V3,64,64.0,0,1

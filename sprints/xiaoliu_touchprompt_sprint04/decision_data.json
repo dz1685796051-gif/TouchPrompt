@@ -1,0 +1,55 @@
+{
+  "parent": "35c67f5e",
+  "scope": "offline_synthetic_development",
+  "A1": {
+    "physical_records": 5,
+    "unique": 4,
+    "pass_unique": 4,
+    "surface_interval_mm": [
+      0.364035409844754,
+      0.5746423685618618
+    ],
+    "historical_P1_cmd2_pair_abs_difference_mm": [
+      0.17784461847758593,
+      1.1457724449851483
+    ],
+    "controls_pass": 5
+  },
+  "A2": {
+    "executed": 6,
+    "accepted": 6,
+    "ompl": [
+      "verified_contact",
+      "verified_contact"
+    ]
+  },
+  "A3": {
+    "preposition": [
+      10,
+      9
+    ],
+    "physical_contact": [
+      8,
+      4
+    ],
+    "verified_target_hit": [
+      3,
+      0
+    ],
+    "physical_both_hit": 4,
+    "physical_reliable_gt6": 2,
+    "qualified_informative": 0,
+    "stops": {
+      "contact_target_error": 9,
+      "other_link_bounding_guard": 6,
+      "capsule_sampling_guard": 2,
+      "verified_contact": 3
+    },
+    "extended": false
+  },
+  "B_screen": [
+    "V0",
+    "V1"
+  ],
+  "next_full_protocol": false
+}
